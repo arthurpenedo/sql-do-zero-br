@@ -858,4 +858,68 @@ EXERCICIOS: list[Exercicio] = [
               "SELECT modelo, id, publicada FROM (SELECT modelo, id, publicada, "
               "ROW_NUMBER() OVER (PARTITION BY modelo ORDER BY publicada DESC, id) AS rn FROM vagas "
               "WHERE modelo IS NOT NULL) WHERE rn <= 2 ORDER BY modelo, publicada DESC, id", True),
+    Exercicio(141, "duckdb", "QUALIFY: maior empresa de cada estado",
+              "Refaça o exercício 134 sem subconsulta: para cada `uf` (sem nulos), a empresa com mais vagas "
+              "e o total, filtrando a janela direto com QUALIFY. Em empate, a primeira em ordem alfabética. "
+              "Colunas: `uf`, `empresa`, `total`. Ordem por `uf`.",
+              "QUALIFY filtra pelo resultado da função de janela, como o HAVING faz com agregados",
+              "SELECT uf, empresa, COUNT(*) AS total FROM vagas WHERE uf IS NOT NULL GROUP BY uf, empresa "
+              "QUALIFY ROW_NUMBER() OVER (PARTITION BY uf ORDER BY COUNT(*) DESC, empresa) = 1 ORDER BY uf", True),
+    Exercicio(142, "duckdb", "QUALIFY: vaga mais recente de cada empresa",
+              "Para cada empresa com mais de uma vaga, a vaga mais recente (desempate por `id` menor): "
+              "`empresa`, `id`, `publicada`. Use QUALIFY. Ordem por `empresa`.",
+              "COUNT(*) OVER (PARTITION BY empresa) > 1 e ROW_NUMBER() no mesmo QUALIFY",
+              "SELECT empresa, id, publicada FROM vagas QUALIFY COUNT(*) OVER (PARTITION BY empresa) > 1 "
+              "AND ROW_NUMBER() OVER (PARTITION BY empresa ORDER BY publicada DESC, id) = 1 ORDER BY empresa",
+              True),
+    Exercicio(143, "duckdb", "GROUPING SETS: três totais numa consulta",
+              "Numa só consulta, traga o total de vagas por `modelo`, por `nivel` e o total geral. "
+              "Colunas: `modelo`, `nivel`, `total` (a coluna que não agrupa fica NULL). "
+              "Ordem: `modelo`, `nivel` (NULL por último, como no ASC padrão do DuckDB).",
+              "GROUP BY GROUPING SETS ((modelo), (nivel), ())",
+              "SELECT modelo, nivel, COUNT(*) AS total FROM vagas "
+              "GROUP BY GROUPING SETS ((modelo), (nivel), ()) ORDER BY modelo, nivel", True),
+    Exercicio(144, "duckdb", "CUBE: todas as combinações",
+              "Conte as vagas por `modelo` e `nivel` com todos os subtotais (CUBE), só onde `nivel` é "
+              "'estágio' ou 'júnior/trainee' ou está nulo por causa do subtotal. "
+              "Colunas: `modelo`, `nivel`, `total`. Ordem: `modelo`, `nivel`.",
+              "GROUP BY CUBE (modelo, nivel) e HAVING para filtrar os grupos",
+              "SELECT modelo, nivel, COUNT(*) AS total FROM vagas GROUP BY CUBE (modelo, nivel) "
+              "HAVING nivel IN ('estágio', 'júnior/trainee') OR nivel IS NULL ORDER BY modelo, nivel", True),
+    Exercicio(145, "duckdb", "PIVOT nativo",
+              "Numa única linha, conte as vagas por `modelo` em colunas (uma coluna por modelo), "
+              "usando o comando PIVOT do DuckDB.",
+              "PIVOT vagas ON modelo USING COUNT(*)",
+              "PIVOT vagas ON modelo USING COUNT(*)"),
+    Exercicio(146, "duckdb", "PIVOT com linhas e colunas",
+              "Para cada `nivel`, conte as vagas de cada `modelo` em colunas, com PIVOT. Ordem por `nivel`.",
+              "PIVOT (SELECT nivel, modelo FROM vagas) ON modelo USING COUNT(*) GROUP BY nivel",
+              "PIVOT (SELECT nivel, modelo FROM vagas) ON modelo USING COUNT(*) GROUP BY nivel "
+              "ORDER BY nivel", True),
+    Exercicio(147, "duckdb", "UNPIVOT: colunas viram linhas",
+              "Parta de uma linha com as colunas `presencial`, `hibrido` e `remoto` (contagens por modelo) "
+              "e use UNPIVOT para devolver 3 linhas: `modelo` e `total`. Ordem: `total` decrescente.",
+              "UNPIVOT (SELECT ...) ON presencial, hibrido, remoto INTO NAME modelo VALUE total",
+              "SELECT * FROM (UNPIVOT (SELECT COUNT(*) FILTER (WHERE modelo = 'presencial') AS presencial, "
+              "COUNT(*) FILTER (WHERE modelo = 'híbrido') AS hibrido, "
+              "COUNT(*) FILTER (WHERE modelo = 'remoto') AS remoto FROM vagas) "
+              "ON presencial, hibrido, remoto INTO NAME modelo VALUE total) ORDER BY total DESC", True),
+    Exercicio(148, "duckdb", "SELECT * EXCLUDE",
+              "Mostre as 3 primeiras vagas (por `id`) com todas as colunas, menos `url`, `fonte` e `titulo`.",
+              "SELECT * EXCLUDE (coluna, coluna)",
+              "SELECT * EXCLUDE (url, fonte, titulo) FROM vagas ORDER BY id LIMIT 3", True),
+    Exercicio(149, "duckdb", "GROUP BY ALL e ORDER BY ALL",
+              "Conte as vagas por `uf` e `modelo` (sem UF nula), sem repetir as colunas no GROUP BY nem no "
+              "ORDER BY. Colunas: `uf`, `modelo`, `total`. Só as 6 primeiras linhas em ordem de `uf` e `modelo`.",
+              "GROUP BY ALL agrupa por todas as colunas que não são agregadas; ORDER BY ALL ordena por todas",
+              "SELECT uf, modelo, COUNT(*) AS total FROM vagas WHERE uf IS NOT NULL "
+              "GROUP BY ALL ORDER BY uf, modelo LIMIT 6", True),
+    Exercicio(150, "duckdb", "Lista de skills por empresa",
+              "Para cada empresa, a primeira vaga (menor `id`) com a lista de skills dela em ordem "
+              "alfabética, só para as 5 primeiras empresas em ordem alfabética. Colunas: `empresa`, `id`, "
+              "`skills` (uma lista, via `list`).",
+              "list(skill ORDER BY skill) com GROUP BY e MIN(id) na vaga de cada empresa",
+              "WITH primeira AS (SELECT empresa, MIN(id) AS id FROM vagas GROUP BY empresa) "
+              "SELECT p.empresa, p.id, list(s.skill ORDER BY s.skill) AS skills FROM primeira p "
+              "JOIN vaga_skill s ON s.id = p.id GROUP BY p.empresa, p.id ORDER BY p.empresa LIMIT 5", True),
 ]
