@@ -1,4 +1,4 @@
-"""Os 120 exercícios. Cada um tem enunciado, dica e a consulta de gabarito.
+"""Os 140 exercícios. Cada um tem enunciado, dica e a consulta de gabarito.
 
 Tabelas: `vagas(id, titulo, empresa, cidade, uf, modelo, nivel, publicada, fonte, url)`
 e `vaga_skill(id, skill)` (`id` aponta para `vagas.id`).
@@ -783,4 +783,79 @@ EXERCICIOS: list[Exercicio] = [
               "SELECT publicada, total, total - LAG(total) OVER (ORDER BY publicada) AS variacao FROM "
               "(SELECT publicada, COUNT(*) AS total FROM vagas GROUP BY publicada) "
               "ORDER BY publicada LIMIT 5", True),
+    Exercicio(131, "ranking", "Quartis de empresas por volume",
+              "Para as empresas com mais vagas, mostre o quartil (1 a 4) de cada uma pelo total de vagas, "
+              "do maior para o menor. Colunas: `empresa`, `total`, `quartil`. Só as 8 primeiras linhas. "
+              "Ordem: `total` decrescente e `empresa`.",
+              "NTILE(4) OVER (ORDER BY total DESC) sobre uma subconsulta no FROM",
+              "SELECT empresa, total, NTILE(4) OVER (ORDER BY total DESC, empresa) AS quartil FROM "
+              "(SELECT empresa, COUNT(*) AS total FROM vagas GROUP BY empresa) "
+              "ORDER BY total DESC, empresa LIMIT 8", True),
+    Exercicio(132, "ranking", "Posição sem buracos",
+              "Rankeie as cidades pelo total de vagas com DENSE_RANK (empates dividem a posição e não "
+              "pulam números). Colunas: `cidade`, `total`, `posicao`. Só as 8 primeiras linhas. "
+              "Ordem: `posicao` e `cidade`.",
+              "DENSE_RANK() OVER (ORDER BY total DESC)",
+              "SELECT cidade, total, DENSE_RANK() OVER (ORDER BY total DESC) AS posicao FROM "
+              "(SELECT cidade, COUNT(*) AS total FROM vagas WHERE cidade IS NOT NULL GROUP BY cidade) "
+              "ORDER BY posicao, cidade LIMIT 8", True),
+    Exercicio(133, "ranking", "Percentil de cada empresa",
+              "Mostre o `PERCENT_RANK` (arredondado a 2 casas) das 6 empresas com mais vagas, entre todas "
+              "as empresas. Colunas: `empresa`, `total`, `pct`. Ordem: `total` decrescente e `empresa`.",
+              "ROUND(PERCENT_RANK() OVER (ORDER BY total), 2)",
+              "SELECT empresa, total, ROUND(PERCENT_RANK() OVER (ORDER BY total), 2) AS pct FROM "
+              "(SELECT empresa, COUNT(*) AS total FROM vagas GROUP BY empresa) "
+              "ORDER BY total DESC, empresa LIMIT 6", True),
+    Exercicio(134, "ranking", "Maior empresa de cada estado",
+              "Para cada `uf` (sem nulos), a empresa com mais vagas e o total. Em empate, a primeira em "
+              "ordem alfabética. Colunas: `uf`, `empresa`, `total`. Ordem por `uf`.",
+              "ROW_NUMBER() OVER (PARTITION BY uf ORDER BY total DESC, empresa) e filtrar rn = 1",
+              "SELECT uf, empresa, total FROM (SELECT uf, empresa, COUNT(*) AS total, "
+              "ROW_NUMBER() OVER (PARTITION BY uf ORDER BY COUNT(*) DESC, empresa) AS rn FROM vagas "
+              "WHERE uf IS NOT NULL GROUP BY uf, empresa) WHERE rn = 1 ORDER BY uf", True),
+    Exercicio(135, "ranking", "Distância para a maior empresa",
+              "Para as 5 empresas com mais vagas, mostre quantas vagas faltam para alcançar a primeira. "
+              "Colunas: `empresa`, `total`, `falta`. Ordem: `total` decrescente e `empresa`.",
+              "FIRST_VALUE(total) OVER (ORDER BY total DESC, empresa) - total",
+              "SELECT empresa, total, FIRST_VALUE(total) OVER (ORDER BY total DESC, empresa) - total AS falta "
+              "FROM (SELECT empresa, COUNT(*) AS total FROM vagas GROUP BY empresa) "
+              "ORDER BY total DESC, empresa LIMIT 5", True),
+    Exercicio(136, "ranking", "Próxima data com vagas",
+              "Para as 5 primeiras datas de `publicada`, mostre também a data seguinte que tem vagas "
+              "(NULL na última). Colunas: `publicada`, `proxima`. Ordem por `publicada`.",
+              "LEAD(publicada) OVER (ORDER BY publicada) sobre as datas distintas",
+              "SELECT publicada, LEAD(publicada) OVER (ORDER BY publicada) AS proxima FROM "
+              "(SELECT DISTINCT publicada FROM vagas) ORDER BY publicada LIMIT 5", True),
+    Exercicio(137, "ranking", "Média móvel de 3 dias",
+              "Para as 5 primeiras datas de `publicada`, mostre o total do dia e a média das vagas "
+              "do dia e dos 2 dias anteriores (arredondada a 1 casa). Colunas: `publicada`, `total`, `media3`. "
+              "Ordem por `publicada`.",
+              "AVG(total) OVER (ORDER BY publicada ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)",
+              "SELECT publicada, total, ROUND(AVG(total) OVER (ORDER BY publicada "
+              "ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 1) AS media3 FROM "
+              "(SELECT publicada, COUNT(*) AS total FROM vagas GROUP BY publicada) "
+              "ORDER BY publicada LIMIT 5", True),
+    Exercicio(138, "ranking", "Vagas por nível em colunas",
+              "Numa única linha, conte as vagas de cada nível em colunas: `estagio`, `junior`, `outros` "
+              "(`nivel` 'estágio', 'júnior' e o resto, incluindo nulo).",
+              "SUM(CASE WHEN ... THEN 1 ELSE 0 END) por coluna: o PIVOT feito à mão",
+              "SELECT SUM(CASE WHEN nivel = 'estágio' THEN 1 ELSE 0 END) AS estagio, "
+              "SUM(CASE WHEN nivel = 'júnior' THEN 1 ELSE 0 END) AS junior, "
+              "SUM(CASE WHEN nivel IS NULL OR nivel NOT IN ('estágio', 'júnior') THEN 1 ELSE 0 END) AS outros "
+              "FROM vagas"),
+    Exercicio(139, "ranking", "Fração acumulada das empresas",
+              "Para as 5 empresas com mais vagas, mostre `CUME_DIST` (arredondado a 2 casas) ordenando "
+              "do menor para o maior total. Colunas: `empresa`, `total`, `cume`. "
+              "Ordem: `total` decrescente e `empresa`.",
+              "ROUND(CUME_DIST() OVER (ORDER BY total), 2)",
+              "SELECT empresa, total, ROUND(CUME_DIST() OVER (ORDER BY total), 2) AS cume FROM "
+              "(SELECT empresa, COUNT(*) AS total FROM vagas GROUP BY empresa) "
+              "ORDER BY total DESC, empresa LIMIT 5", True),
+    Exercicio(140, "ranking", "Duas vagas mais recentes por modelo",
+              "Para cada `modelo` (sem nulos), as 2 vagas mais recentes: `modelo`, `id`, `publicada`. "
+              "Desempate por `id` crescente. Ordem: `modelo`, `publicada` decrescente e `id`.",
+              "ROW_NUMBER() OVER (PARTITION BY modelo ORDER BY publicada DESC, id) e filtrar rn <= 2",
+              "SELECT modelo, id, publicada FROM (SELECT modelo, id, publicada, "
+              "ROW_NUMBER() OVER (PARTITION BY modelo ORDER BY publicada DESC, id) AS rn FROM vagas "
+              "WHERE modelo IS NOT NULL) WHERE rn <= 2 ORDER BY modelo, publicada DESC, id", True),
 ]
