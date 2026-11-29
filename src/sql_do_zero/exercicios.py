@@ -1,4 +1,4 @@
-"""Os 160 exercícios. Cada um tem enunciado, dica e a consulta de gabarito.
+"""Os 170 exercícios. Cada um tem enunciado, dica e a consulta de gabarito.
 
 Tabelas: `vagas(id, titulo, empresa, cidade, uf, modelo, nivel, publicada, fonte, url)`
 e `vaga_skill(id, skill)` (`id` aponta para `vagas.id`).
@@ -985,4 +985,62 @@ EXERCICIOS: list[Exercicio] = [
               "{'vagas': COUNT(*), 'remotas': COUNT(*) FILTER (WHERE modelo = 'remoto')}",
               "SELECT empresa, {'vagas': COUNT(*), 'remotas': COUNT(*) FILTER (WHERE modelo = 'remoto')} "
               "AS resumo FROM vagas GROUP BY empresa ORDER BY COUNT(*) DESC, empresa LIMIT 3", True),
+    Exercicio(161, "duckdb", "histogram: chaves do mapa",
+              "Use `histogram(modelo)` para montar o mapa de total de vagas por `modelo` e devolva quantas "
+              "chaves ele tem, com `cardinality`. Coluna: `chaves`.",
+              "SELECT cardinality(histogram(modelo)) AS chaves FROM vagas",
+              "SELECT cardinality(histogram(modelo)) AS chaves FROM vagas"),
+    Exercicio(162, "duckdb", "map: valor por chave",
+              "Monte o mapa de total de vagas por `modelo` com `histogram` e devolva o total da chave "
+              "'remoto' com `element_at`. Coluna: `remotas`.",
+              "element_at(histogram(modelo), 'remoto')[1]",
+              "SELECT element_at(histogram(modelo), 'remoto')[1] AS remotas FROM vagas"),
+    Exercicio(163, "duckdb", "struct aninhado",
+              "Para a vaga de `id` 1, devolva um struct `vaga` com `titulo` e, dentro dele, o struct `local` "
+              "com `cidade` e `uf`.",
+              "{'titulo': titulo, 'local': {'cidade': cidade, 'uf': uf}}",
+              "SELECT {'titulo': titulo, 'local': {'cidade': cidade, 'uf': uf}} AS vaga FROM vagas WHERE id = 1"),
+    Exercicio(164, "duckdb", "unnest de struct",
+              "Com o struct `{'a': id, 'b': nivel}` da vaga 3, abra os campos em colunas usando `unnest`. "
+              "Colunas: `a` e `b`.",
+              "SELECT unnest({'a': id, 'b': nivel}) FROM vagas WHERE id = 3",
+              "SELECT unnest({'a': id, 'b': nivel}) FROM vagas WHERE id = 3"),
+    Exercicio(165, "duckdb", "regexp_extract_all",
+              "Para as vagas de `id` 1 a 5, extraia do `titulo` todas as palavras em MAIÚSCULAS com 2 letras "
+              "ou mais (`[A-Z]{2,}`), como lista. Colunas: `id`, `siglas`. Ordem por `id`.",
+              "regexp_extract_all(titulo, '[A-Z]{2,}')",
+              "SELECT id, regexp_extract_all(titulo, '[A-Z]{2,}') AS siglas FROM vagas WHERE id <= 5 "
+              "ORDER BY id", True),
+    Exercicio(166, "duckdb", "Amostra com semente",
+              "Escolha uma amostra de 5 linhas de `vagas` com `USING SAMPLE reservoir(5 ROWS) REPEATABLE (42)` "
+              "e devolva só a contagem. Coluna: `total`.",
+              "SELECT COUNT(*) FROM (SELECT * FROM vagas USING SAMPLE reservoir(5 ROWS) REPEATABLE (42))",
+              "SELECT COUNT(*) AS total FROM (SELECT * FROM vagas USING SAMPLE reservoir(5 ROWS) "
+              "REPEATABLE (42))"),
+    Exercicio(167, "duckdb", "list_sort e list_distinct",
+              "Para as vagas de `id` 1 a 3, devolva as skills como lista sem repetição e em ordem alfabética, "
+              "usando `list_sort` e `list_distinct`. Colunas: `id`, `skills`. Ordem por `id`.",
+              "list_sort(list_distinct(list(skill)))",
+              "SELECT id, list_sort(list_distinct(list(skill))) AS skills FROM vaga_skill WHERE id <= 3 "
+              "GROUP BY id ORDER BY id", True),
+    Exercicio(168, "duckdb", "Sintaxe FROM primeiro",
+              "Escreva com o `FROM` na frente (`FROM vagas SELECT ...`): as 3 UFs com mais vagas `remoto` "
+              "(UF não nula, desempate por `uf`). Colunas: `uf`, `total`.",
+              "FROM vagas SELECT uf, COUNT(*) AS total WHERE ... GROUP BY uf",
+              "FROM vagas SELECT uf, COUNT(*) AS total WHERE modelo = 'remoto' AND uf IS NOT NULL "
+              "GROUP BY uf ORDER BY total DESC, uf LIMIT 3", True),
+    Exercicio(169, "duckdb", "list_transform com lambda",
+              "Para as vagas de `id` 1 a 3, devolva as skills em maiúsculas e em ordem, usando "
+              "`list_transform` com lambda. Colunas: `id`, `skills`. Ordem por `id`.",
+              "list_transform(list(skill ORDER BY skill), x -> upper(x))",
+              "SELECT id, list_transform(list(skill ORDER BY skill), x -> upper(x)) AS skills "
+              "FROM vaga_skill WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(170, "duckdb", "Mediana de skills por nível",
+              "Para cada `nivel`, calcule o menor, a mediana (`median`) e o maior número de skills por vaga "
+              "(linhas de `vaga_skill` por `id`). Colunas: `nivel`, `menor`, `mediana`, `maior`. "
+              "Ordem por `nivel`.",
+              "subconsulta com COUNT(*) por id e depois median(n)",
+              "SELECT v.nivel, MIN(c.n) AS menor, median(c.n) AS mediana, MAX(c.n) AS maior FROM vagas v "
+              "JOIN (SELECT id, COUNT(*) AS n FROM vaga_skill GROUP BY id) c ON c.id = v.id "
+              "GROUP BY v.nivel ORDER BY v.nivel", True),
 ]

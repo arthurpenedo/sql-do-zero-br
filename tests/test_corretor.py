@@ -10,8 +10,8 @@ def con():
     return conectar()
 
 
-def test_tem_160_exercicios_numerados():
-    assert [e.numero for e in EXERCICIOS] == list(range(1, 161))
+def test_tem_170_exercicios_numerados():
+    assert [e.numero for e in EXERCICIOS] == list(range(1, 171))
 
 
 @pytest.mark.parametrize("ex", EXERCICIOS, ids=lambda e: "ex" + str(e.numero))
@@ -45,6 +45,11 @@ def test_comandos_que_mudam_dados_sao_barrados(con, sql):
     assert con.execute("SELECT COUNT(*) FROM vagas").fetchone()[0] > 0
 
 
+def test_from_primeiro_e_aceito_mas_delete_from_continua_barrado(con):
+    assert corrigir(con, buscar(1), "FROM vagas SELECT COUNT(*)").ok
+    assert not corrigir(con, buscar(1), "DELETE FROM vagas").ok
+
+
 def test_erro_de_sintaxe_vira_mensagem(con):
     r = corrigir(con, buscar(1), "SELECT FROM WHERE")
     assert not r.ok and "DuckDB" in r.mensagem
@@ -52,7 +57,7 @@ def test_erro_de_sintaxe_vira_mensagem(con):
 
 def test_exercicio_inexistente():
     with pytest.raises(KeyError):
-        buscar(161)
+        buscar(171)
 
 
 def test_cli_medir_e_corrigir(tmp_path, capsys):
@@ -62,4 +67,4 @@ def test_cli_medir_e_corrigir(tmp_path, capsys):
     assert main(["corrigir", "1", str(arq)]) == 0
     assert "Correto" in capsys.readouterr().out
     assert main(["corrigir", "1", str(tmp_path / "nao.sql")]) == 2
-    assert main(["ver", "161"]) == 2
+    assert main(["ver", "171"]) == 2

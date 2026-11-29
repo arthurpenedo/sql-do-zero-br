@@ -41,8 +41,8 @@ def _validar(sql: str) -> str | None:
     if ";" in limpo:
         return "Envie uma única consulta (sem ponto e vírgula no meio)."
     primeira = limpo.split(None, 1)[0].lower()
-    if primeira not in ("select", "with", "pivot", "unpivot"):
-        return "Só consultas SELECT (ou WITH, PIVOT, UNPIVOT) são aceitas."
+    if primeira not in ("select", "with", "pivot", "unpivot", "from"):
+        return "Só consultas SELECT (ou WITH, FROM, PIVOT, UNPIVOT) são aceitas."
     palavras = {p.strip("(),").lower() for p in limpo.split()}
     if palavras & set(PROIBIDAS):
         return "A consulta usa um comando que muda dados; aqui só se lê."
