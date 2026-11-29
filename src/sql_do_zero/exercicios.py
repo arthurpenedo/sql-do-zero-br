@@ -1,4 +1,4 @@
-"""Os 170 exercícios. Cada um tem enunciado, dica e a consulta de gabarito.
+"""Os 180 exercícios. Cada um tem enunciado, dica e a consulta de gabarito.
 
 Tabelas: `vagas(id, titulo, empresa, cidade, uf, modelo, nivel, publicada, fonte, url)`
 e `vaga_skill(id, skill)` (`id` aponta para `vagas.id`).
@@ -1043,4 +1043,66 @@ EXERCICIOS: list[Exercicio] = [
               "SELECT v.nivel, MIN(c.n) AS menor, median(c.n) AS mediana, MAX(c.n) AS maior FROM vagas v "
               "JOIN (SELECT id, COUNT(*) AS n FROM vaga_skill GROUP BY id) c ON c.id = v.id "
               "GROUP BY v.nivel ORDER BY v.nivel", True),
+    Exercicio(171, "duckdb", "list_zip",
+              "Para as vagas de `id` 1 a 3, junte duas listas em pares com `list_zip`: as skills em ordem "
+              "(`list(skill ORDER BY skill)`) e as mesmas skills em maiúsculas. Devolva o tamanho da lista "
+              "de pares. Colunas: `id`, `pares`. Ordem por `id`.",
+              "len(list_zip(a, b))",
+              "SELECT id, len(list_zip(list(skill ORDER BY skill), "
+              "list_transform(list(skill ORDER BY skill), x -> upper(x)))) AS pares "
+              "FROM vaga_skill WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(172, "duckdb", "map_keys",
+              "Monte um mapa `map(['a','b'], [nivel, modelo])` para a vaga de `id` 1 e devolva só as chaves "
+              "com `map_keys`. Coluna: `chaves`.",
+              "map_keys(map([...], [...]))",
+              "SELECT map_keys(map(['a', 'b'], [nivel, modelo])) AS chaves FROM vagas WHERE id = 1"),
+    Exercicio(173, "duckdb", "string_split com UNNEST",
+              "Quebre o `titulo` das vagas de `id` 1 a 3 em palavras com `string_split(titulo, ' ')` e "
+              "`UNNEST`, e conte quantas palavras cada vaga tem. Colunas: `id`, `palavras`. Ordem por `id`.",
+              "SELECT id, COUNT(*) FROM (SELECT id, unnest(string_split(titulo, ' ')) ...) GROUP BY id",
+              "SELECT id, COUNT(*) AS palavras FROM (SELECT id, unnest(string_split(titulo, ' ')) AS p "
+              "FROM vagas WHERE id <= 3) GROUP BY id ORDER BY id", True),
+    Exercicio(174, "duckdb", "regexp_replace com grupos",
+              "Troque no `titulo` das vagas de `id` 1 a 3 a primeira palavra pelo texto 'X' mantendo o resto: "
+              "`regexp_replace(titulo, '^(\\S+)(.*)$', 'X\\2')`. Colunas: `id`, `novo`. Ordem por `id`.",
+              "regexp_replace(titulo, '^(\\S+)(.*)$', 'X\\2')",
+              "SELECT id, regexp_replace(titulo, '^(\\S+)(.*)$', 'X\\2') AS novo FROM vagas WHERE id <= 3 "
+              "ORDER BY id", True),
+    Exercicio(175, "duckdb", "struct_pack",
+              "Para as vagas de `id` 1 a 3, empacote `nivel` e `modelo` num struct com "
+              "`struct_pack(nivel := nivel, modelo := modelo)` e devolva só o campo `modelo` do struct. "
+              "Colunas: `id`, `modelo`. Ordem por `id`.",
+              "struct_pack(...).modelo",
+              "SELECT id, struct_pack(nivel := nivel, modelo := modelo).modelo AS modelo FROM vagas "
+              "WHERE id <= 3 ORDER BY id", True),
+    Exercicio(176, "duckdb", "list_contains",
+              "Quantas vagas pedem a skill 'Python'? Use `list_contains` sobre `list(skill)` agrupado por "
+              "`id` e conte as vagas verdadeiras. Coluna: `total`.",
+              "COUNT(*) sobre (SELECT list_contains(list(skill), 'Python') AS tem ... GROUP BY id)",
+              "SELECT COUNT(*) AS total FROM (SELECT list_contains(list(skill), 'Python') AS tem "
+              "FROM vaga_skill GROUP BY id) WHERE tem"),
+    Exercicio(177, "duckdb", "fatia de lista",
+              "Para as vagas de `id` 1 a 3, pegue as 2 primeiras skills em ordem alfabética com "
+              "`list(skill ORDER BY skill)[1:2]`. Colunas: `id`, `duas`. Ordem por `id`.",
+              "list(skill ORDER BY skill)[1:2]",
+              "SELECT id, list(skill ORDER BY skill)[1:2] AS duas FROM vaga_skill WHERE id <= 3 "
+              "GROUP BY id ORDER BY id", True),
+    Exercicio(178, "duckdb", "list_reduce",
+              "Para as vagas de `id` 1 a 3, junte as skills em ordem num texto só com "
+              "`list_reduce(list(skill ORDER BY skill), (a, b) -> a || '+' || b)`. "
+              "Colunas: `id`, `junto`. Ordem por `id`.",
+              "list_reduce(lista, (a, b) -> a || '+' || b)",
+              "SELECT id, list_reduce(list(skill ORDER BY skill), (a, b) -> a || '+' || b) AS junto "
+              "FROM vaga_skill WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(179, "duckdb", "bool_or e bool_and",
+              "Por `modelo`, diga se alguma vaga é de estágio (`bool_or`) e se todas têm UF informada "
+              "(`bool_and`). Colunas: `modelo`, `tem_estagio`, `todas_com_uf`. Ordem por `modelo`.",
+              "bool_or(nivel = 'estágio'), bool_and(uf IS NOT NULL)",
+              "SELECT modelo, bool_or(nivel = 'estágio') AS tem_estagio, bool_and(uf IS NOT NULL) "
+              "AS todas_com_uf FROM vagas GROUP BY modelo ORDER BY modelo", True),
+    Exercicio(180, "duckdb", "count com FILTER",
+              "Em uma só consulta, conte o total de vagas e quantas são `remoto` usando "
+              "`COUNT(*) FILTER (WHERE ...)`. Colunas: `total`, `remotas`.",
+              "COUNT(*) FILTER (WHERE modelo = 'remoto')",
+              "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE modelo = 'remoto') AS remotas FROM vagas"),
 ]
