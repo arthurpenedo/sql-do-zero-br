@@ -1,4 +1,4 @@
-"""Os 140 exercícios. Cada um tem enunciado, dica e a consulta de gabarito.
+"""Os 160 exercícios. Cada um tem enunciado, dica e a consulta de gabarito.
 
 Tabelas: `vagas(id, titulo, empresa, cidade, uf, modelo, nivel, publicada, fonte, url)`
 e `vaga_skill(id, skill)` (`id` aponta para `vagas.id`).
@@ -922,4 +922,67 @@ EXERCICIOS: list[Exercicio] = [
               "WITH primeira AS (SELECT empresa, MIN(id) AS id FROM vagas GROUP BY empresa) "
               "SELECT p.empresa, p.id, list(s.skill ORDER BY s.skill) AS skills FROM primeira p "
               "JOIN vaga_skill s ON s.id = p.id GROUP BY p.empresa, p.id ORDER BY p.empresa LIMIT 5", True),
+    Exercicio(151, "duckdb", "LATERAL: vaga mais recente das 3 primeiras empresas",
+              "Para as 3 primeiras empresas em ordem alfabética, mostre o `id` da vaga mais recente "
+              "(maior `publicada`; desempate pelo menor `id`), usando LATERAL. Colunas: `empresa`, `id`.",
+              "FROM (empresas) e, LATERAL (SELECT ... WHERE vagas.empresa = e.empresa ORDER BY ... LIMIT 1) v",
+              "SELECT e.empresa, v.id FROM (SELECT DISTINCT empresa FROM vagas ORDER BY empresa LIMIT 3) e, "
+              "LATERAL (SELECT id FROM vagas WHERE vagas.empresa = e.empresa "
+              "ORDER BY publicada DESC, id LIMIT 1) v ORDER BY e.empresa", True),
+    Exercicio(152, "duckdb", "UNNEST de uma lista fixa",
+              "Transforme a lista ['Python', 'SQL', 'Git'] em linhas com UNNEST e conte quantas linhas de "
+              "`vaga_skill` existem para cada uma. Colunas: `skill`, `total`. Ordem por `skill`.",
+              "SELECT UNNEST([...]) AS s e JOIN com vaga_skill",
+              "SELECT s AS skill, COUNT(*) AS total FROM (SELECT UNNEST(['Python', 'SQL', 'Git']) AS s) "
+              "JOIN vaga_skill ON skill = s GROUP BY s ORDER BY s", True),
+    Exercicio(153, "duckdb", "list_filter com lambda",
+              "Para as vagas de `id` 1 a 5, devolva a lista (em ordem alfabética) das skills que começam com "
+              "'A'. Colunas: `id`, `skills_a`. Ordem por `id`.",
+              "list_filter(list(skill ORDER BY skill), x -> x LIKE 'A%')",
+              "SELECT id, list_filter(list(skill ORDER BY skill), x -> x LIKE 'A%') AS skills_a "
+              "FROM vaga_skill WHERE id <= 5 GROUP BY id ORDER BY id", True),
+    Exercicio(154, "duckdb", "list_aggregate sobre uma lista",
+              "Para as vagas de `id` 1 a 5, ache o tamanho (`length`) do nome de skill mais longo, usando "
+              "`list_aggregate` com 'max' sobre a lista de tamanhos. Colunas: `id`, `maior`. Ordem por `id`.",
+              "list_aggregate(list(length(skill)), 'max')",
+              "SELECT id, list_aggregate(list(length(skill)), 'max') AS maior FROM vaga_skill "
+              "WHERE id <= 5 GROUP BY id ORDER BY id", True),
+    Exercicio(155, "duckdb", "COLUMNS com expressão regular",
+              "Com uma só consulta, conte os valores distintos de `uf`, `modelo` e `nivel` (uma coluna para "
+              "cada), escolhendo as colunas por expressão regular.",
+              "COUNT(DISTINCT COLUMNS('^(uf|modelo|nivel)$'))",
+              "SELECT COUNT(DISTINCT COLUMNS('^(uf|modelo|nivel)$')) FROM vagas"),
+    Exercicio(156, "duckdb", "ASOF JOIN: última vaga até a data",
+              "Para as datas 2026-09-25, 2026-10-05 e 2026-10-19, ache o menor `id` entre as vagas publicadas "
+              "no dia mais recente que seja anterior ou igual à data. Use ASOF JOIN sobre uma tabela de "
+              "(`publicada`, MIN(`id`)). Colunas: `dia`, `id`. Ordem por `dia`.",
+              "ASOF JOIN (...) v ON d.dia >= v.publicada; agrupe as vagas por dia antes, senão há empate",
+              "SELECT d.dia, v.id FROM (VALUES (DATE '2026-09-25'), (DATE '2026-10-05'), (DATE '2026-10-19')) "
+              "d(dia) ASOF JOIN (SELECT publicada, MIN(id) AS id FROM vagas GROUP BY publicada) v "
+              "ON d.dia >= v.publicada ORDER BY d.dia", True),
+    Exercicio(157, "duckdb", "arg_min: título da primeira vaga",
+              "Para as 5 primeiras empresas em ordem alfabética, mostre o título da vaga de menor `id`, "
+              "usando `arg_min`. Colunas: `empresa`, `primeira`.",
+              "arg_min(titulo, id) com GROUP BY empresa",
+              "SELECT empresa, arg_min(titulo, id) AS primeira FROM vagas GROUP BY empresa "
+              "ORDER BY empresa LIMIT 5", True),
+    Exercicio(158, "duckdb", "EXCLUDE junto com REPLACE",
+              "Mostre as 3 primeiras vagas (por `id`) sem as colunas `url`, `fonte`, `titulo` e `cidade`, "
+              "e com `modelo` em maiúsculas (`upper`) na própria coluna.",
+              "SELECT * EXCLUDE (...) REPLACE (upper(modelo) AS modelo)",
+              "SELECT * EXCLUDE (url, fonte, titulo, cidade) REPLACE (upper(modelo) AS modelo) "
+              "FROM vagas ORDER BY id LIMIT 3", True),
+    Exercicio(159, "duckdb", "generate_series: dias sem vaga",
+              "Entre 2026-09-21 e 2026-10-19, liste os dias em que nenhuma vaga foi publicada, usando "
+              "`generate_series` com INTERVAL 1 DAY e LEFT JOIN. Coluna: `dia` (tipo data). Ordem por `dia`.",
+              "generate_series(DATE '...', DATE '...', INTERVAL 1 DAY) g(dia); converta com ::DATE",
+              "SELECT g.dia::DATE AS dia FROM generate_series(DATE '2026-09-21', DATE '2026-10-19', "
+              "INTERVAL 1 DAY) g(dia) LEFT JOIN vagas v ON v.publicada = g.dia::DATE "
+              "WHERE v.id IS NULL ORDER BY dia", True),
+    Exercicio(160, "duckdb", "Struct num resumo por empresa",
+              "Para as 3 empresas com mais vagas (desempate por nome), devolva `empresa` e um struct "
+              "`resumo` com os campos `vagas` (total) e `remotas` (total de vagas remotas).",
+              "{'vagas': COUNT(*), 'remotas': COUNT(*) FILTER (WHERE modelo = 'remoto')}",
+              "SELECT empresa, {'vagas': COUNT(*), 'remotas': COUNT(*) FILTER (WHERE modelo = 'remoto')} "
+              "AS resumo FROM vagas GROUP BY empresa ORDER BY COUNT(*) DESC, empresa LIMIT 3", True),
 ]
