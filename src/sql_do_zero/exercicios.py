@@ -1,4 +1,4 @@
-"""Os 180 exercícios. Cada um tem enunciado, dica e a consulta de gabarito.
+"""Os 190 exercícios. Cada um tem enunciado, dica e a consulta de gabarito.
 
 Tabelas: `vagas(id, titulo, empresa, cidade, uf, modelo, nivel, publicada, fonte, url)`
 e `vaga_skill(id, skill)` (`id` aponta para `vagas.id`).
@@ -1105,4 +1105,64 @@ EXERCICIOS: list[Exercicio] = [
               "`COUNT(*) FILTER (WHERE ...)`. Colunas: `total`, `remotas`.",
               "COUNT(*) FILTER (WHERE modelo = 'remoto')",
               "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE modelo = 'remoto') AS remotas FROM vagas"),
+    Exercicio(181, "duckdb", "map_entries",
+              "Conte as vagas por `modelo` com `histogram(modelo)` e abra o mapa em linhas com "
+              "`unnest(map_entries(...))`. Colunas: `modelo`, `total`. Ordem por `modelo`.",
+              "unnest(map_entries(histogram(modelo)))",
+              "SELECT e.key AS modelo, e.value AS total FROM "
+              "(SELECT unnest(map_entries(histogram(modelo))) AS e FROM vagas) ORDER BY modelo", True),
+    Exercicio(182, "duckdb", "struct_extract",
+              "Para as vagas de `id` 1 a 3, monte `struct_pack(n := nivel, m := modelo)` e tire o "
+              "campo `m` com `struct_extract`. Colunas: `id`, `modelo`. Ordem por `id`.",
+              "struct_extract(struct_pack(...), 'm')",
+              "SELECT id, struct_extract(struct_pack(n := nivel, m := modelo), 'm') AS modelo "
+              "FROM vagas WHERE id <= 3 ORDER BY id", True),
+    Exercicio(183, "duckdb", "list_aggregate com string_agg",
+              "Para as vagas de `id` 1 a 3, junte as skills em ordem com "
+              "`list_aggregate(lista, 'string_agg', ', ')`. Colunas: `id`, `skills`. Ordem por `id`.",
+              "list_aggregate(list(skill ORDER BY skill), 'string_agg', ', ')",
+              "SELECT id, list_aggregate(list(skill ORDER BY skill), 'string_agg', ', ') AS skills "
+              "FROM vaga_skill WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(184, "duckdb", "lista com FILTER",
+              "Por `modelo`, liste os níveis distintos, menos 'não informado', já em ordem, com "
+              "`list_sort(list(DISTINCT nivel) FILTER (WHERE ...))`. Colunas: `modelo`, `niveis`. "
+              "Ordem por `modelo`.",
+              "list(DISTINCT nivel) FILTER (WHERE nivel <> 'não informado')",
+              "SELECT modelo, list_sort(list(DISTINCT nivel) FILTER (WHERE nivel <> 'não informado')) "
+              "AS niveis FROM vagas GROUP BY modelo ORDER BY modelo", True),
+    Exercicio(185, "duckdb", "date_part",
+              "Conte as vagas por mês de publicação com `date_part('month', publicada)`. "
+              "Colunas: `mes`, `total`. Ordem por `mes`.",
+              "date_part('month', CAST(publicada AS DATE))",
+              "SELECT date_part('month', CAST(publicada AS DATE)) AS mes, COUNT(*) AS total "
+              "FROM vagas GROUP BY mes ORDER BY mes", True),
+    Exercicio(186, "duckdb", "list_distinct e len",
+              "Em uma consulta só, diga quantos `modelo` diferentes existem usando "
+              "`len(list_distinct(list(modelo)))`. Uma coluna: `modelos`.",
+              "len(list_distinct(list(modelo)))",
+              "SELECT len(list_distinct(list(modelo))) AS modelos FROM vagas"),
+    Exercicio(187, "duckdb", "list_position",
+              "Para as vagas de `id` 1 a 3, ache a posição da skill 'SQL' na lista ordenada de skills "
+              "com `list_position`. Colunas: `id`, `pos`. Ordem por `id`.",
+              "list_position(list(skill ORDER BY skill), 'SQL')",
+              "SELECT id, list_position(list(skill ORDER BY skill), 'SQL') AS pos "
+              "FROM vaga_skill WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(188, "duckdb", "list_has_any",
+              "Das vagas de `id` 1 a 10, diga se a lista de skills tem alguma de ['SQL', 'Python'] "
+              "com `list_has_any`. Colunas: `id`, `tem`. Ordem por `id`.",
+              "list_has_any(list(skill), ['SQL', 'Python'])",
+              "SELECT id, list_has_any(list(skill), ['SQL', 'Python']) AS tem "
+              "FROM vaga_skill WHERE id <= 10 GROUP BY id ORDER BY id", True),
+    Exercicio(189, "duckdb", "greatest",
+              "Para as vagas de `id` 1 a 5, devolva o maior entre o tamanho do `titulo` e o da `empresa` "
+              "com `greatest(length(...), length(...))`. Colunas: `id`, `maior`. Ordem por `id`.",
+              "greatest(length(titulo), length(empresa))",
+              "SELECT id, greatest(length(titulo), length(empresa)) AS maior "
+              "FROM vagas WHERE id <= 5 ORDER BY id", True),
+    Exercicio(190, "duckdb", "regexp_split_to_array",
+              "Para as vagas de `id` 1 a 5, conte as palavras do `titulo` com "
+              "`len(regexp_split_to_array(titulo, '\\s+'))`. Colunas: `id`, `palavras`. Ordem por `id`.",
+              "len(regexp_split_to_array(titulo, '\\s+'))",
+              "SELECT id, len(regexp_split_to_array(titulo, '\\s+')) AS palavras "
+              "FROM vagas WHERE id <= 5 ORDER BY id", True),
 ]
