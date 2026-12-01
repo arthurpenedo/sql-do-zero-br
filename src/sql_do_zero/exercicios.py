@@ -1227,4 +1227,62 @@ EXERCICIOS: list[Exercicio] = [
               "list_min(list(skill)), list_max(list(skill))",
               "SELECT id, list_min(list(skill)) AS primeira, list_max(list(skill)) AS ultima "
               "FROM vaga_skill WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(201, "duckdb", "list_aggregate mode",
+              "Para cada `modelo`, ache o tamanho de título mais comum com "
+              "`list_aggregate(list(length(titulo)), 'mode')`. Colunas: `modelo`, `moda`. Ordem por `modelo`.",
+              "list_aggregate(list(length(titulo)), 'mode')",
+              "SELECT modelo, list_aggregate(list(length(titulo)), 'mode') AS moda "
+              "FROM vagas GROUP BY modelo ORDER BY modelo", True),
+    Exercicio(202, "duckdb", "map_concat",
+              "Junte os mapas `map {'a': 1}` e `map {'b': 2}` com `map_concat` e pegue o valor de 'b' com "
+              "`map_extract(...)[1]`. Uma coluna: `b`.",
+              "map_concat(map {'a': 1}, map {'b': 2})",
+              "SELECT map_extract(map_concat(map {'a': 1}, map {'b': 2}), 'b')[1] AS b"),
+    Exercicio(203, "duckdb", "string_agg com DISTINCT",
+              "Para as vagas de `id` 1 a 3, junte as skills sem repetir, em ordem, separadas por vírgula, com "
+              "`string_agg(DISTINCT skill, ',' ORDER BY skill)`. Colunas: `id`, `skills`. Ordem por `id`.",
+              "string_agg(DISTINCT skill, ',' ORDER BY skill)",
+              "SELECT id, string_agg(DISTINCT skill, ',' ORDER BY skill) AS skills FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(204, "duckdb", "list_reverse_sort",
+              "Para as vagas de `id` 1 a 3, ache a última skill em ordem alfabética com "
+              "`list_reverse_sort(list(skill))[1]`. Colunas: `id`, `ultima`. Ordem por `id`.",
+              "list_reverse_sort(list(skill))[1]",
+              "SELECT id, list_reverse_sort(list(skill))[1] AS ultima FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(205, "duckdb", "array_slice",
+              "Para as vagas de `id` 1 a 3, pegue as duas primeiras skills em ordem alfabética com "
+              "`array_slice(list(skill ORDER BY skill), 1, 2)` e devolva o tamanho com `len`. "
+              "Colunas: `id`, `itens`. Ordem por `id`.",
+              "array_slice(list(skill ORDER BY skill), 1, 2)",
+              "SELECT id, len(array_slice(list(skill ORDER BY skill), 1, 2)) AS itens FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(206, "duckdb", "QUALIFY",
+              "Para as vagas de `id` 1 a 5, devolva só a primeira skill em ordem alfabética de cada vaga com "
+              "`QUALIFY row_number() OVER (PARTITION BY id ORDER BY skill) = 1`. "
+              "Colunas: `id`, `skill`. Ordem por `id`.",
+              "QUALIFY row_number() OVER (PARTITION BY id ORDER BY skill) = 1",
+              "SELECT id, skill FROM vaga_skill WHERE id <= 5 "
+              "QUALIFY row_number() OVER (PARTITION BY id ORDER BY skill) = 1 ORDER BY id", True),
+    Exercicio(207, "duckdb", "list_aggregate sum",
+              "Some a lista `[1, 2, 3, 4]` com `list_aggregate(..., 'sum')`. Uma coluna: `soma`.",
+              "list_aggregate([1, 2, 3, 4], 'sum')",
+              "SELECT list_aggregate([1, 2, 3, 4], 'sum') AS soma"),
+    Exercicio(208, "duckdb", "list_aggregate count",
+              "Para as vagas de `id` 1 a 3, conte as skills com `list_aggregate(list(skill), 'count')`. "
+              "Colunas: `id`, `n`. Ordem por `id`.",
+              "list_aggregate(list(skill), 'count')",
+              "SELECT id, list_aggregate(list(skill), 'count') AS n FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(209, "duckdb", "list_distinct",
+              "Conte quantas skills diferentes existem em `vaga_skill` com `len(list_distinct(list(skill)))`. "
+              "Uma coluna: `n`.",
+              "len(list_distinct(list(skill)))",
+              "SELECT len(list_distinct(list(skill))) AS n FROM vaga_skill"),
+    Exercicio(210, "duckdb", "list_aggregate last",
+              "Para as vagas de `id` 1 a 3, ache a última skill em ordem alfabética com "
+              "`list_aggregate(list(skill ORDER BY skill), 'last')`. Colunas: `id`, `ultima`. Ordem por `id`.",
+              "list_aggregate(list(skill ORDER BY skill), 'last')",
+              "SELECT id, list_aggregate(list(skill ORDER BY skill), 'last') AS ultima FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
 ]

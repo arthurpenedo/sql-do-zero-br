@@ -24,9 +24,9 @@ def test_cli_demo_grava_arquivo(tmp_path):
 
 def test_pagina_do_demo_tem_90_exercicios_e_indice_completo():
     html = gerar_pagina()
-    assert len(EXERCICIOS) == 200
-    assert "SQL do zero: 200 exercícios" in html
-    assert html.count('<a href="#ex') == 200
+    assert len(EXERCICIOS) == 210
+    assert "SQL do zero: 210 exercícios" in html
+    assert html.count('<a href="#ex') == 210
 
 
 def test_pagina_tem_filtro_por_nivel_sem_javascript():
