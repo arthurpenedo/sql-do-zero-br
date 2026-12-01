@@ -1,4 +1,4 @@
-"""Os 190 exercícios. Cada um tem enunciado, dica e a consulta de gabarito.
+"""Os 200 exercícios. Cada um tem enunciado, dica e a consulta de gabarito.
 
 Tabelas: `vagas(id, titulo, empresa, cidade, uf, modelo, nivel, publicada, fonte, url)`
 e `vaga_skill(id, skill)` (`id` aponta para `vagas.id`).
@@ -1165,4 +1165,66 @@ EXERCICIOS: list[Exercicio] = [
               "len(regexp_split_to_array(titulo, '\\s+'))",
               "SELECT id, len(regexp_split_to_array(titulo, '\\s+')) AS palavras "
               "FROM vagas WHERE id <= 5 ORDER BY id", True),
+    Exercicio(191, "duckdb", "list_aggregate com median",
+              "Por `modelo`, ache a mediana do tamanho do `titulo` com "
+              "`list_aggregate(list(length(titulo)), 'median')`. Colunas: `modelo`, `mediana`. "
+              "Ordem por `modelo`.",
+              "list_aggregate(list(length(titulo)), 'median')",
+              "SELECT modelo, list_aggregate(list(length(titulo)), 'median') AS mediana "
+              "FROM vagas GROUP BY modelo ORDER BY modelo", True),
+    Exercicio(192, "duckdb", "map_from_entries",
+              "Conte as vagas por `modelo`, monte um mapa com `map_from_entries` (lista de "
+              "`struct_pack(k := ..., v := ...)`) e pegue o valor de 'remoto' com `element_at(...)[1]`. "
+              "Uma coluna: `remotas`.",
+              "element_at(map_from_entries(list(struct_pack(k := modelo, v := n))), 'remoto')[1]",
+              "SELECT element_at(map_from_entries(list(struct_pack(k := modelo, v := n))), 'remoto')[1] "
+              "AS remotas FROM (SELECT modelo, COUNT(*) AS n FROM vagas GROUP BY modelo)"),
+    Exercicio(193, "duckdb", "epoch",
+              "Para as vagas de `id` 1 a 3, devolva a data de publicação em segundos desde 1970 com "
+              "`CAST(epoch(CAST(publicada AS DATE)) AS BIGINT)`. Colunas: `id`, `segundos`. Ordem por `id`.",
+              "CAST(epoch(CAST(publicada AS DATE)) AS BIGINT)",
+              "SELECT id, CAST(epoch(CAST(publicada AS DATE)) AS BIGINT) AS segundos "
+              "FROM vagas WHERE id <= 3 ORDER BY id", True),
+    Exercicio(194, "duckdb", "unnest recursive",
+              "Achate a lista de listas `[[1, 2], [3]]` com `unnest(..., recursive := true)` e some os "
+              "números. Uma coluna: `soma`.",
+              "unnest([[1, 2], [3]], recursive := true)",
+              "SELECT SUM(n) AS soma FROM (SELECT unnest([[1, 2], [3]], recursive := true) AS n)"),
+    Exercicio(195, "duckdb", "array_to_string",
+              "Para as vagas de `id` 1 a 3, junte as skills em ordem, separadas por `|`, com "
+              "`array_to_string(list(skill ORDER BY skill), '|')`. Colunas: `id`, `skills`. Ordem por `id`.",
+              "array_to_string(list(skill ORDER BY skill), '|')",
+              "SELECT id, array_to_string(list(skill ORDER BY skill), '|') AS skills "
+              "FROM vaga_skill WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(196, "duckdb", "list_intersect",
+              "Das vagas de `id` 1 a 10, conte quantas skills estão em ['SQL', 'Python', 'Excel'] com "
+              "`len(list_intersect(list(skill), [...]))`. Colunas: `id`, `comuns`. Ordem por `id`.",
+              "len(list_intersect(list(skill), ['SQL', 'Python', 'Excel']))",
+              "SELECT id, len(list_intersect(list(skill), ['SQL', 'Python', 'Excel'])) AS comuns "
+              "FROM vaga_skill WHERE id <= 10 GROUP BY id ORDER BY id", True),
+    Exercicio(197, "duckdb", "list_unique",
+              "Para as vagas de `id` 1 a 5, conte as skills diferentes com `list_unique(list(skill))`. "
+              "Colunas: `id`, `skills`. Ordem por `id`.",
+              "list_unique(list(skill))",
+              "SELECT id, list_unique(list(skill)) AS skills FROM vaga_skill WHERE id <= 5 "
+              "GROUP BY id ORDER BY id", True),
+    Exercicio(198, "duckdb", "strpos",
+              "Para as vagas de `id` 1 a 5, ache a posição do primeiro espaço no `titulo` com "
+              "`strpos(titulo, ' ')`. Colunas: `id`, `pos`. Ordem por `id`.",
+              "strpos(titulo, ' ')",
+              "SELECT id, strpos(titulo, ' ') AS pos FROM vagas WHERE id <= 5 ORDER BY id", True),
+    Exercicio(199, "duckdb", "list_concat",
+              "Para as vagas de `id` 1 a 3, acrescente o item 'fim' à lista de skills com "
+              "`list_concat(list(skill), ['fim'])` e devolva o tamanho com `len`. "
+              "Colunas: `id`, `itens`. Ordem por `id`.",
+              "len(list_concat(list(skill), ['fim']))",
+              "SELECT id, len(list_concat(list(skill), ['fim'])) AS itens FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(200, "duckdb", "list_min e list_max",
+              "Para as vagas de `id` 1 a 3, ache a primeira e a última skill em ordem alfabética com "
+              "`list_min(list(skill))` e `list_max(list(skill))`. Colunas: `id`, `primeira`, `ultima`. "
+              "Ordem por `id`.",
+              "list_min(list(skill)), list_max(list(skill))",
+              "SELECT id, list_min(list(skill)) AS primeira, list_max(list(skill)) AS ultima "
+              "FROM vaga_skill WHERE id <= 3 GROUP BY id ORDER BY id", True),
 ]
