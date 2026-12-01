@@ -1285,4 +1285,58 @@ EXERCICIOS: list[Exercicio] = [
               "list_aggregate(list(skill ORDER BY skill), 'last')",
               "SELECT id, list_aggregate(list(skill ORDER BY skill), 'last') AS ultima FROM vaga_skill "
               "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(211, "duckdb", "max_by",
+              "Entre as vagas de `id` 1 a 5, devolva o título da de maior `id` com `max_by(titulo, id)`. "
+              "Uma coluna: `titulo`.",
+              "max_by(titulo, id)",
+              "SELECT max_by(titulo, id) AS titulo FROM vagas WHERE id <= 5"),
+    Exercicio(212, "duckdb", "min_by",
+              "Entre as vagas de `id` 1 a 5, devolva o título da de menor `id` com `min_by(titulo, id)`. "
+              "Uma coluna: `titulo`.",
+              "min_by(titulo, id)",
+              "SELECT min_by(titulo, id) AS titulo FROM vagas WHERE id <= 5"),
+    Exercicio(213, "duckdb", "map_values",
+              "Some os valores do mapa `map(['a','b','c'], [10,20,30])` com `map_values` e "
+              "`list_aggregate(..., 'sum')`. Uma coluna: `soma`.",
+              "list_aggregate(map_values(map(...)), 'sum')",
+              "SELECT list_aggregate(map_values(map(['a','b','c'], [10,20,30])), 'sum') AS soma"),
+    Exercicio(214, "duckdb", "list_slice com passo",
+              "Pegue de 2 em 2 os itens de `[1,2,3,4,5,6]` com `list_slice(lista, 1, 6, 2)`. "
+              "Uma coluna: `itens`.",
+              "list_slice([1,2,3,4,5,6], 1, 6, 2)",
+              "SELECT list_slice([1,2,3,4,5,6], 1, 6, 2) AS itens"),
+    Exercicio(215, "duckdb", "string_agg com FILTER",
+              "Para as vagas de `id` 1 a 3, junte com vírgula só as skills que começam com `P` usando "
+              "`string_agg(skill, ', ' ORDER BY skill) FILTER (WHERE skill LIKE 'P%')`. "
+              "Colunas: `id`, `skills_p`. Ordem por `id`.",
+              "string_agg(skill, ', ' ORDER BY skill) FILTER (WHERE skill LIKE 'P%')",
+              "SELECT id, string_agg(skill, ', ' ORDER BY skill) FILTER (WHERE skill LIKE 'P%') AS skills_p "
+              "FROM vaga_skill WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(216, "duckdb", "QUALIFY com rank",
+              "Para as vagas de `id` 1 a 5, devolva só a última skill em ordem alfabética de cada vaga com "
+              "`QUALIFY rank() OVER (PARTITION BY id ORDER BY skill DESC) = 1`. "
+              "Colunas: `id`, `skill`. Ordem por `id`.",
+              "QUALIFY rank() OVER (PARTITION BY id ORDER BY skill DESC) = 1",
+              "SELECT id, skill FROM vaga_skill WHERE id <= 5 "
+              "QUALIFY rank() OVER (PARTITION BY id ORDER BY skill DESC) = 1 ORDER BY id", True),
+    Exercicio(217, "duckdb", "max_by com GROUP BY",
+              "Para cada `modelo`, devolva o título da vaga de maior `id` com `max_by(titulo, id)`. "
+              "Colunas: `modelo`, `titulo`. Ordem por `modelo`.",
+              "max_by(titulo, id) ... GROUP BY modelo",
+              "SELECT modelo, max_by(titulo, id) AS titulo FROM vagas GROUP BY modelo ORDER BY modelo", True),
+    Exercicio(218, "duckdb", "map_keys",
+              "Junte com `-` as chaves do mapa `map(['x','y','z'], [1,2,3])` usando `map_keys` e "
+              "`array_to_string`. Uma coluna: `chaves`.",
+              "array_to_string(map_keys(map(...)), '-')",
+              "SELECT array_to_string(map_keys(map(['x','y','z'], [1,2,3])), '-') AS chaves"),
+    Exercicio(219, "duckdb", "list_aggregate min",
+              "Ache o menor valor de `[3, 1, 2]` com `list_aggregate(..., 'min')`. Uma coluna: `menor`.",
+              "list_aggregate([3, 1, 2], 'min')",
+              "SELECT list_aggregate([3, 1, 2], 'min') AS menor"),
+    Exercicio(220, "duckdb", "list_aggregate first",
+              "Para as vagas de `id` 1 a 3, ache a primeira skill em ordem alfabética com "
+              "`list_aggregate(list(skill ORDER BY skill), 'first')`. Colunas: `id`, `primeira`. Ordem por `id`.",
+              "list_aggregate(list(skill ORDER BY skill), 'first')",
+              "SELECT id, list_aggregate(list(skill ORDER BY skill), 'first') AS primeira FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
 ]

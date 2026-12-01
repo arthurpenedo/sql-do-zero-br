@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/arthurpenedo/sql-do-zero-br/actions/workflows/ci.yml/badge.svg)
 
-210 exercícios de SQL sobre **vagas reais de tecnologia**, com correção automática em DuckDB. Zero instalação de banco, zero custo.
+220 exercícios de SQL sobre **vagas reais de tecnologia**, com correção automática em DuckDB. Zero instalação de banco, zero custo.
 
 ## O problema
 
@@ -12,7 +12,7 @@ SQL aparece em 87 das 214 vagas do conjunto de dados (41%) e é pedido em 50% da
 
 ## O que faz
 
-- 210 exercícios em 19 níveis (mais 70 em **duckdb**: `list_aggregate` com `mode`/`sum`/`count`/`last`, `map_concat`, `string_agg` com `DISTINCT`, `list_reverse_sort`, `array_slice`, `QUALIFY` com `row_number`, `list_distinct`; antes: `list_aggregate` com `median`, `map_from_entries`, `epoch`, `unnest` recursivo, `array_to_string`, `list_intersect`, `list_unique`, `strpos`, `list_concat`, `list_min`/`list_max`; antes: `map_entries` com `histogram`, `struct_extract`, `list_aggregate` com `string_agg`, lista com `FILTER`, `date_part`, `list_distinct`, `list_position`, `list_has_any`, `greatest` e `regexp_split_to_array`; antes: `list_zip`, `map_keys`, `string_split` com `UNNEST`, `regexp_replace` com grupos, `struct_pack`, `list_contains`, fatia de lista, `list_reduce`, `bool_or`/`bool_and` e `COUNT FILTER`; antes: `histogram` e `element_at` em mapas, struct aninhado, `unnest` de struct, `regexp_extract_all`, amostra com semente, `list_sort`, `list_transform`, `FROM` primeiro e `median`; antes: LATERAL, UNNEST, `list_filter` com lambda, `list_aggregate`, `COLUMNS(regex)`, ASOF JOIN, `arg_min`, EXCLUDE com REPLACE, `generate_series` e struct; antes, 10 com QUALIFY, GROUPING SETS, CUBE, PIVOT e UNPIVOT nativos, `SELECT * EXCLUDE`, `GROUP BY ALL` e `list` com ORDER BY; antes: 10 em **ranking**: NTILE, DENSE_RANK, PERCENT_RANK, CUME_DIST, FIRST_VALUE, LEAD, média móvel, top-N por grupo e pivô com CASE; antes: 10 em **datas**: `date_trunc`, `date_diff`, `strftime`, `INTERVAL`, `dayofweek` e janelas por dia; antes: **texto**: LIKE/ILIKE, regexp, `split_part`, `length` e `string_agg`; antes: **junções**: auto-junção, junção dupla e LEFT JOIN; antes: **case**: CASE WHEN em contagem condicional, faixas, ORDER BY e prioridade; antes: **derivadas**: subconsulta no FROM, IN, NOT IN e `>= ALL`; **cte**: WITH, várias CTEs, WITH RECURSIVE; **rollup**: GROUP BY ROLLUP, GROUPING e total geral; antes: **janelas**: ROW_NUMBER, RANK, LAG, soma acumulada; **correlacionada**: subconsulta correlacionada, EXISTS e NOT EXISTS; antes: **nulos**: IS NULL, COALESCE, auto-junção; **união**: UNION e UNION ALL): **básico** (SELECT, WHERE, ORDER BY), **agrupar** (GROUP BY, HAVING),
+- 220 exercícios em 19 níveis (mais 80 em **duckdb**: `max_by`/`min_by` (também com `GROUP BY`), `map_values`, `map_keys`, `list_slice` com passo, `string_agg` com `FILTER`, `QUALIFY` com `rank`, `list_aggregate` com `min`/`first`; antes: `list_aggregate` com `mode`/`sum`/`count`/`last`, `map_concat`, `string_agg` com `DISTINCT`, `list_reverse_sort`, `array_slice`, `QUALIFY` com `row_number`, `list_distinct`; antes: `list_aggregate` com `median`, `map_from_entries`, `epoch`, `unnest` recursivo, `array_to_string`, `list_intersect`, `list_unique`, `strpos`, `list_concat`, `list_min`/`list_max`; antes: `map_entries` com `histogram`, `struct_extract`, `list_aggregate` com `string_agg`, lista com `FILTER`, `date_part`, `list_distinct`, `list_position`, `list_has_any`, `greatest` e `regexp_split_to_array`; antes: `list_zip`, `map_keys`, `string_split` com `UNNEST`, `regexp_replace` com grupos, `struct_pack`, `list_contains`, fatia de lista, `list_reduce`, `bool_or`/`bool_and` e `COUNT FILTER`; antes: `histogram` e `element_at` em mapas, struct aninhado, `unnest` de struct, `regexp_extract_all`, amostra com semente, `list_sort`, `list_transform`, `FROM` primeiro e `median`; antes: LATERAL, UNNEST, `list_filter` com lambda, `list_aggregate`, `COLUMNS(regex)`, ASOF JOIN, `arg_min`, EXCLUDE com REPLACE, `generate_series` e struct; antes, 10 com QUALIFY, GROUPING SETS, CUBE, PIVOT e UNPIVOT nativos, `SELECT * EXCLUDE`, `GROUP BY ALL` e `list` com ORDER BY; antes: 10 em **ranking**: NTILE, DENSE_RANK, PERCENT_RANK, CUME_DIST, FIRST_VALUE, LEAD, média móvel, top-N por grupo e pivô com CASE; antes: 10 em **datas**: `date_trunc`, `date_diff`, `strftime`, `INTERVAL`, `dayofweek` e janelas por dia; antes: **texto**: LIKE/ILIKE, regexp, `split_part`, `length` e `string_agg`; antes: **junções**: auto-junção, junção dupla e LEFT JOIN; antes: **case**: CASE WHEN em contagem condicional, faixas, ORDER BY e prioridade; antes: **derivadas**: subconsulta no FROM, IN, NOT IN e `>= ALL`; **cte**: WITH, várias CTEs, WITH RECURSIVE; **rollup**: GROUP BY ROLLUP, GROUPING e total geral; antes: **janelas**: ROW_NUMBER, RANK, LAG, soma acumulada; **correlacionada**: subconsulta correlacionada, EXISTS e NOT EXISTS; antes: **nulos**: IS NULL, COALESCE, auto-junção; **união**: UNION e UNION ALL): **básico** (SELECT, WHERE, ORDER BY), **agrupar** (GROUP BY, HAVING),
   **junção** (JOIN, LEFT JOIN), **avançado** (CASE, CTE, funções de janela), **datas** (intervalos,
   `strftime`, média móvel) e **subconsultas** (IN, EXISTS, correlacionadas).
 - Página estática com os enunciados e o gabarito escondido (`sql-do-zero demo`), publicada pelo `pagina.yml`. Tem filtro por nível feito só com CSS (sem JavaScript).
@@ -25,7 +25,7 @@ SQL aparece em 87 das 214 vagas do conjunto de dados (41%) e é pedido em 50% da
 
 ```bash
 pip install -e ".[dev]"
-sql-do-zero listar            # os 210 exercícios
+sql-do-zero listar            # os 220 exercícios
 sql-do-zero niveis            # os 18 níveis, com contagem e números
 sql-do-zero ver 6             # enunciado e dica
 sql-do-zero sortear --nivel case   # um exercício aleatório (--semente 3 repete o sorteio)
@@ -35,7 +35,7 @@ sql-do-zero corrigir 6 minha.sql
 sql-do-zero corrigir --todos respostas/ --tentativas progresso.json
 sql-do-zero gabarito 6        # só depois de tentar
 sql-do-zero progresso progresso.json   # acertos, pendentes e média de tentativas por nível
-sql-do-zero medir             # confere que os 210 gabaritos se corrigem sozinhos
+sql-do-zero medir             # confere que os 220 gabaritos se corrigem sozinhos
 sql-do-zero demo              # gera site/index.html (enunciados, gabarito escondido)
 ```
 
@@ -61,7 +61,7 @@ sql-do-zero demo              # gera site/index.html (enunciados, gabarito escon
 | junções | 10 | 101, 102, 103, 104, 105, 106, 107, 108, 109, 110 |
 | texto | 10 | 111, 112, 113, 114, 115, 116, 117, 118, 119, 120 |
 | ranking | 10 | 131, 132, 133, 134, 135, 136, 137, 138, 139, 140 |
-| duckdb | 70 | 141 a 210 |
+| duckdb | 80 | 141 a 220 |
 
 ### Exemplo do `progresso`
 
@@ -83,7 +83,7 @@ Próximo a tentar: 2, 3, 4, 5, 7
 
 ## Números medidos
 
-- 210/210 gabaritos corrigem como corretos (`sql-do-zero medir`); 251 testes passando, rodando no CI (Python 3.11 e 3.13).
+- 220/220 gabaritos corrigem como corretos (`sql-do-zero medir`); 261 testes passando, rodando no CI (Python 3.11 e 3.13).
 - Dados: 214 vagas, 129 empresas, 69 remotas (32,2%).
 
 ## Limites
