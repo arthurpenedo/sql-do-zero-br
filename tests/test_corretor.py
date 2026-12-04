@@ -11,7 +11,7 @@ def con():
 
 
 def test_tem_210_exercicios_numerados():
-    assert [e.numero for e in EXERCICIOS] == list(range(1, 221))
+    assert [e.numero for e in EXERCICIOS] == list(range(1, 231))
 
 
 @pytest.mark.parametrize("ex", EXERCICIOS, ids=lambda e: "ex" + str(e.numero))
@@ -57,7 +57,7 @@ def test_erro_de_sintaxe_vira_mensagem(con):
 
 def test_exercicio_inexistente():
     with pytest.raises(KeyError):
-        buscar(221)
+        buscar(231)
 
 
 def test_cli_medir_e_corrigir(tmp_path, capsys):
@@ -67,4 +67,4 @@ def test_cli_medir_e_corrigir(tmp_path, capsys):
     assert main(["corrigir", "1", str(arq)]) == 0
     assert "Correto" in capsys.readouterr().out
     assert main(["corrigir", "1", str(tmp_path / "nao.sql")]) == 2
-    assert main(["ver", "221"]) == 2
+    assert main(["ver", "231"]) == 2

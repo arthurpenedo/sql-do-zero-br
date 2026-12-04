@@ -1339,4 +1339,58 @@ EXERCICIOS: list[Exercicio] = [
               "list_aggregate(list(skill ORDER BY skill), 'first')",
               "SELECT id, list_aggregate(list(skill ORDER BY skill), 'first') AS primeira FROM vaga_skill "
               "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(221, "duckdb", "list_aggregate bool_and",
+              "Descubra se todos os itens de `[true, true, false]` são verdadeiros com "
+              "`list_aggregate(..., 'bool_and')`. Uma coluna: `todos`.",
+              "list_aggregate([true, true, false], 'bool_and')",
+              "SELECT list_aggregate([true, true, false], 'bool_and') AS todos"),
+    Exercicio(222, "duckdb", "list_aggregate bool_or",
+              "Descubra se algum item de `[false, false, true]` é verdadeiro com "
+              "`list_aggregate(..., 'bool_or')`. Uma coluna: `algum`.",
+              "list_aggregate([false, false, true], 'bool_or')",
+              "SELECT list_aggregate([false, false, true], 'bool_or') AS algum"),
+    Exercicio(223, "duckdb", "map_extract",
+              "Pegue o valor da chave `'b'` do mapa `map(['a','b'], [1,2])` com `map_extract` "
+              "(ele devolve uma lista; pegue o primeiro item com `[1]`). Uma coluna: `valor`.",
+              "map_extract(map(...), 'b')[1]",
+              "SELECT map_extract(map(['a','b'], [1,2]), 'b')[1] AS valor"),
+    Exercicio(224, "duckdb", "list_filter com lambda",
+              "Fique só com os pares de `[1,2,3,4,5,6]` usando `list_filter(lista, x -> x % 2 = 0)`. "
+              "Uma coluna: `pares`.",
+              "list_filter([1,2,3,4,5,6], x -> x % 2 = 0)",
+              "SELECT list_filter([1,2,3,4,5,6], x -> x % 2 = 0) AS pares"),
+    Exercicio(225, "duckdb", "struct_pack e struct_extract",
+              "Monte um registro com `struct_pack(a := 1, b := 'x')` e extraia o campo `b` com "
+              "`struct_extract`. Uma coluna: `b`.",
+              "struct_extract(struct_pack(a := 1, b := 'x'), 'b')",
+              "SELECT struct_extract(struct_pack(a := 1, b := 'x'), 'b') AS b"),
+    Exercicio(226, "duckdb", "string_split_regex",
+              "Separe `'a1b22c333d'` nos números com `string_split_regex(texto, '[0-9]+')`. "
+              "Uma coluna: `partes`.",
+              "string_split_regex('a1b22c333d', '[0-9]+')",
+              "SELECT string_split_regex('a1b22c333d', '[0-9]+') AS partes"),
+    Exercicio(227, "duckdb", "bool_or dentro de list_aggregate",
+              "Para as vagas de `id` 1 a 3, diga se a vaga pede Python com "
+              "`list_aggregate(list(skill = 'Python'), 'bool_or')`. Colunas: `id`, `tem_python`. Ordem por `id`.",
+              "list_aggregate(list(skill = 'Python'), 'bool_or')",
+              "SELECT id, list_aggregate(list(skill = 'Python'), 'bool_or') AS tem_python FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(228, "duckdb", "list_filter sobre list",
+              "Para as vagas de `id` 1 a 3, conte as skills que começam com `P` usando "
+              "`len(list_filter(list(skill), s -> s LIKE 'P%'))`. Colunas: `id`, `n`. Ordem por `id`.",
+              "len(list_filter(list(skill), s -> s LIKE 'P%'))",
+              "SELECT id, len(list_filter(list(skill), s -> s LIKE 'P%')) AS n FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(229, "duckdb", "struct_pack com colunas",
+              "Para as vagas de `id` 1 a 3, monte `struct_pack(id := id, modelo := modelo)` e leia o campo "
+              "`modelo` com `.modelo`. Colunas: `id`, `m`. Ordem por `id`.",
+              "struct_pack(id := id, modelo := modelo).modelo",
+              "SELECT id, struct_pack(id := id, modelo := modelo).modelo AS m FROM vagas "
+              "WHERE id <= 3 ORDER BY id", True),
+    Exercicio(230, "duckdb", "bool_and com GROUP BY",
+              "Para as vagas de `id` 1 a 3, diga se NENHUMA skill é Python com "
+              "`bool_and(skill <> 'Python')`. Colunas: `id`, `sem_python`. Ordem por `id`.",
+              "bool_and(skill <> 'Python') ... GROUP BY id",
+              "SELECT id, bool_and(skill <> 'Python') AS sem_python FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
 ]
