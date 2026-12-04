@@ -1442,4 +1442,53 @@ EXERCICIOS: list[Exercicio] = [
               "len(list_distinct(list(skill)))",
               "SELECT id, len(list_distinct(list(skill))) AS n FROM vaga_skill "
               "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(241, "duckdb", "list_zip",
+              "Emparelhe `[1,2,3]` com `['a','b','c']` usando `list_zip` e conte os pares com `len`. "
+              "Uma coluna: `n`.",
+              "len(list_zip([1,2,3], ['a','b','c']))",
+              "SELECT len(list_zip([1,2,3], ['a','b','c'])) AS n"),
+    Exercicio(242, "duckdb", "list_zip e índice",
+              "Emparelhe `[1,2]` com `['a','b']` com `list_zip` e pegue o segundo valor do segundo par "
+              "(`[2][2]`). Uma coluna: `x`.",
+              "list_zip([1,2], ['a','b'])[2][2]",
+              "SELECT list_zip([1,2], ['a','b'])[2][2] AS x"),
+    Exercicio(243, "duckdb", "list_reduce soma",
+              "Some `[1,2,3,4]` com `list_reduce` e a lambda `(a, b) -> a + b`. Uma coluna: `soma`.",
+              "list_reduce([1,2,3,4], (a, b) -> a + b)",
+              "SELECT list_reduce([1,2,3,4], (a, b) -> a + b) AS soma"),
+    Exercicio(244, "duckdb", "list_reduce texto",
+              "Junte `['a','b','c']` num texto só com `list_reduce` e `a || b`. Uma coluna: `txt`.",
+              "list_reduce(['a','b','c'], (a, b) -> a || b)",
+              "SELECT list_reduce(['a','b','c'], (a, b) -> a || b) AS txt"),
+    Exercicio(245, "duckdb", "list_transform com índice",
+              "Multiplique cada item de `[10,20,30]` pela posição dele (`(x, i) -> x * i`) com "
+              "`list_transform` e some tudo com `list_sum`. Uma coluna: `total`.",
+              "list_transform(lista, (x, i) -> x * i)",
+              "SELECT list_sum(list_transform([10,20,30], (x, i) -> x * i)) AS total"),
+    Exercicio(246, "duckdb", "map_from_entries",
+              "Monte um mapa com `map_from_entries([('a',1),('b',2)])` e pegue o valor da chave `'b'` "
+              "com `map_extract(...)[1]`. Uma coluna: `v`.",
+              "map_extract(map_from_entries([('a',1),('b',2)]), 'b')[1]",
+              "SELECT map_extract(map_from_entries([('a',1),('b',2)]), 'b')[1] AS v"),
+    Exercicio(247, "duckdb", "struct_update",
+              "Troque o campo `a` de `{'a':1,'b':2}` por 9 com `struct_update(..., a := 9)` e leia o campo "
+              "`.a`. Uma coluna: `a`.",
+              "struct_update({'a':1,'b':2}, a := 9).a",
+              "SELECT struct_update({'a':1,'b':2}, a := 9).a AS a"),
+    Exercicio(248, "duckdb", "struct_insert",
+              "Acrescente o campo `b` com valor 2 em `{'a':1}` com `struct_insert(..., b := 2)` e leia "
+              "o campo `.b`. Uma coluna: `b`.",
+              "struct_insert({'a':1}, b := 2).b",
+              "SELECT struct_insert({'a':1}, b := 2).b AS b"),
+    Exercicio(249, "duckdb", "list_resize",
+              "Estique `[1,2]` para 4 itens preenchendo com 5 (`list_resize(lista, 4, 5)`) e some com "
+              "`list_sum`. Uma coluna: `total`.",
+              "list_sum(list_resize([1,2], 4, 5))",
+              "SELECT list_sum(list_resize([1,2], 4, 5)) AS total"),
+    Exercicio(250, "duckdb", "list_reduce com GROUP BY",
+              "Para as vagas de `id` 1 a 3, some o tamanho dos nomes das skills com "
+              "`list_reduce(list(length(skill)), (a, b) -> a + b)`. Colunas: `id`, `total`. Ordem por `id`.",
+              "list_reduce(list(length(skill)), (a, b) -> a + b)",
+              "SELECT id, list_reduce(list(length(skill)), (a, b) -> a + b) AS total FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
 ]
