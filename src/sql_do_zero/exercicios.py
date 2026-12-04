@@ -1393,4 +1393,53 @@ EXERCICIOS: list[Exercicio] = [
               "bool_and(skill <> 'Python') ... GROUP BY id",
               "SELECT id, bool_and(skill <> 'Python') AS sem_python FROM vaga_skill "
               "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(231, "duckdb", "list_distinct",
+              "Conte os valores diferentes de `[1,2,2,3,3,3]` com `len(list_distinct(lista))`. "
+              "Uma coluna: `n`.",
+              "len(list_distinct([1,2,2,3,3,3]))",
+              "SELECT len(list_distinct([1,2,2,3,3,3])) AS n"),
+    Exercicio(232, "duckdb", "list_has_any",
+              "Diga se `[1,2,3]` tem algum valor de `[3,4]` com `list_has_any`. Uma coluna: `tem`.",
+              "list_has_any([1,2,3], [3,4])",
+              "SELECT list_has_any([1,2,3], [3,4]) AS tem"),
+    Exercicio(233, "duckdb", "list_has_all",
+              "Diga se `[1,2,3]` tem todos os valores de `[1,3]` com `list_has_all`. Uma coluna: `tem`.",
+              "list_has_all([1,2,3], [1,3])",
+              "SELECT list_has_all([1,2,3], [1,3]) AS tem"),
+    Exercicio(234, "duckdb", "array_to_string",
+              "Junte `['a','b','c']` num texto separado por hífen com `array_to_string(lista, '-')`. "
+              "Uma coluna: `texto`.",
+              "array_to_string(['a','b','c'], '-')",
+              "SELECT array_to_string(['a','b','c'], '-') AS texto"),
+    Exercicio(235, "duckdb", "list_position",
+              "Ache a posição de `'c'` em `['a','b','c']` com `list_position` (começa em 1). "
+              "Uma coluna: `pos`.",
+              "list_position(['a','b','c'], 'c')",
+              "SELECT list_position(['a','b','c'], 'c') AS pos"),
+    Exercicio(236, "duckdb", "map_entries",
+              "Conte os pares de `map(['a','b'], [1,2])` com `len(map_entries(mapa))`. Uma coluna: `n`.",
+              "len(map_entries(map(['a','b'], [1,2])))",
+              "SELECT len(map_entries(map(['a','b'], [1,2]))) AS n"),
+    Exercicio(237, "duckdb", "list_concat",
+              "Junte `[1,2]` e `[3]` numa lista só com `list_concat`. Uma coluna: `lista`.",
+              "list_concat([1,2], [3])",
+              "SELECT list_concat([1,2], [3]) AS lista"),
+    Exercicio(238, "duckdb", "list_has_any com GROUP BY",
+              "Para as vagas de `id` 1 a 3, diga se a vaga pede Python ou SQL com "
+              "`list_has_any(list(skill), ['Python','SQL'])`. Colunas: `id`, `pede`. Ordem por `id`.",
+              "list_has_any(list(skill), ['Python','SQL'])",
+              "SELECT id, list_has_any(list(skill), ['Python','SQL']) AS pede FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(239, "duckdb", "array_to_string com ORDER BY",
+              "Para as vagas de `id` 1 a 3, junte as skills em ordem alfabética com "
+              "`array_to_string(list(skill ORDER BY skill), ', ')`. Colunas: `id`, `skills`. Ordem por `id`.",
+              "array_to_string(list(skill ORDER BY skill), ', ')",
+              "SELECT id, array_to_string(list(skill ORDER BY skill), ', ') AS skills FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(240, "duckdb", "list_distinct por vaga",
+              "Para as vagas de `id` 1 a 3, conte as skills diferentes com "
+              "`len(list_distinct(list(skill)))`. Colunas: `id`, `n`. Ordem por `id`.",
+              "len(list_distinct(list(skill)))",
+              "SELECT id, len(list_distinct(list(skill))) AS n FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
 ]
