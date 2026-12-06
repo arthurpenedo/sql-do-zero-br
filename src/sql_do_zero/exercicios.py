@@ -1542,4 +1542,51 @@ EXERCICIOS: list[Exercicio] = [
               "list_aggregate(list(length(skill)), 'max')",
               "SELECT id, list_aggregate(list(length(skill)), 'max') AS maior FROM vaga_skill "
               "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(261, "duckdb", "flatten",
+              "Achate `[[1,2],[3]]` numa lista só com `flatten` e conte os itens com `len`. Uma coluna: `n`.",
+              "len(flatten([[1,2],[3]]))",
+              "SELECT len(flatten([[1,2],[3]])) AS n"),
+    Exercicio(262, "duckdb", "flatten e soma",
+              "Achate `[[1,2],[3,4]]` com `flatten` e some com `list_sum`. Uma coluna: `total`.",
+              "list_sum(flatten([[1,2],[3,4]]))",
+              "SELECT list_sum(flatten([[1,2],[3,4]])) AS total"),
+    Exercicio(263, "duckdb", "list_aggregate com count",
+              "Conte os itens não nulos de `[1, NULL, 3]` com `list_aggregate(lista, 'count')`. "
+              "Uma coluna: `n`.",
+              "list_aggregate([1, NULL, 3], 'count')",
+              "SELECT list_aggregate([1, NULL, 3], 'count') AS n"),
+    Exercicio(264, "duckdb", "list_aggregate com last",
+              "Pegue o último item de `['a','b']` com `list_aggregate(lista, 'last')`. Uma coluna: `ult`.",
+              "list_aggregate(['a','b'], 'last')",
+              "SELECT list_aggregate(['a','b'], 'last') AS ult"),
+    Exercicio(265, "duckdb", "list_aggregate com product",
+              "Multiplique os itens de `[2,3,4]` com `list_aggregate(lista, 'product')`. Uma coluna: `prod`.",
+              "list_aggregate([2,3,4], 'product')",
+              "SELECT list_aggregate([2,3,4], 'product') AS prod"),
+    Exercicio(266, "duckdb", "flatten com list_distinct",
+              "Achate `[[1,2],[2,3]]`, tire os repetidos com `list_distinct` e conte com `len`. "
+              "Uma coluna: `n`.",
+              "len(list_distinct(flatten([[1,2],[2,3]])))",
+              "SELECT len(list_distinct(flatten([[1,2],[2,3]]))) AS n"),
+    Exercicio(267, "duckdb", "list_aggregate com first",
+              "Pegue o primeiro item de `['x','y']` com `list_aggregate(lista, 'first')`. Uma coluna: `prim`.",
+              "list_aggregate(['x','y'], 'first')",
+              "SELECT list_aggregate(['x','y'], 'first') AS prim"),
+    Exercicio(268, "duckdb", "list_aggregate com stddev_pop",
+              "Calcule o desvio padrão populacional de `[2,4,4,4,5,5,7,9]` com "
+              "`list_aggregate(lista, 'stddev_pop')`. Uma coluna: `dp`.",
+              "list_aggregate([2,4,4,4,5,5,7,9], 'stddev_pop')",
+              "SELECT list_aggregate([2,4,4,4,5,5,7,9], 'stddev_pop') AS dp"),
+    Exercicio(269, "duckdb", "list_aggregate com count por vaga",
+              "Para as vagas de `id` 1 a 3, conte as skills com "
+              "`list_aggregate(list(skill), 'count')`. Colunas: `id`, `n`. Ordem por `id`.",
+              "list_aggregate(list(skill), 'count')",
+              "SELECT id, list_aggregate(list(skill), 'count') AS n FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(270, "duckdb", "list_aggregate com min por vaga",
+              "Para as vagas de `id` 1 a 3, ache o menor tamanho de nome de skill com "
+              "`list_aggregate(list(length(skill)), 'min')`. Colunas: `id`, `menor`. Ordem por `id`.",
+              "list_aggregate(list(length(skill)), 'min')",
+              "SELECT id, list_aggregate(list(length(skill)), 'min') AS menor FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
 ]
