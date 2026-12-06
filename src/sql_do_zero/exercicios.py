@@ -1491,4 +1491,55 @@ EXERCICIOS: list[Exercicio] = [
               "list_reduce(list(length(skill)), (a, b) -> a + b)",
               "SELECT id, list_reduce(list(length(skill)), (a, b) -> a + b) AS total FROM vaga_skill "
               "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(251, "duckdb", "list_sort com NULLS LAST",
+              "Ordene `[3, NULL, 1, 2]` de forma crescente deixando o `NULL` por último "
+              "(`list_sort(lista, 'ASC', 'NULLS LAST')`) e pegue o último item com `[-1]`. "
+              "Uma coluna: `ultimo` (deve vir vazia/NULL).",
+              "list_sort([3, NULL, 1, 2], 'ASC', 'NULLS LAST')[-1]",
+              "SELECT list_sort([3, NULL, 1, 2], 'ASC', 'NULLS LAST')[-1] AS ultimo"),
+    Exercicio(252, "duckdb", "list_sort com NULLS FIRST",
+              "Ordene `[3, NULL, 1, 2]` de forma decrescente com `NULL` primeiro "
+              "(`list_sort(lista, 'DESC', 'NULLS FIRST')`) e pegue o segundo item. Uma coluna: `segundo`.",
+              "list_sort([3, NULL, 1, 2], 'DESC', 'NULLS FIRST')[2]",
+              "SELECT list_sort([3, NULL, 1, 2], 'DESC', 'NULLS FIRST')[2] AS segundo"),
+    Exercicio(253, "duckdb", "list_aggregate com histogram",
+              "Conte quantas vezes cada valor aparece em `['a','b','a']` com "
+              "`list_aggregate(lista, 'histogram')` e leia a contagem do `'a'` com `map_extract(...)[1]`. "
+              "Uma coluna: `qtd`.",
+              "map_extract(list_aggregate(['a','b','a'], 'histogram'), 'a')[1]",
+              "SELECT map_extract(list_aggregate(['a','b','a'], 'histogram'), 'a')[1] AS qtd"),
+    Exercicio(254, "duckdb", "unnest de struct",
+              "Abra o struct `{'a':1,'b':2}` em colunas com `unnest`. Colunas: `a`, `b`.",
+              "SELECT unnest({'a':1,'b':2})",
+              "SELECT unnest({'a':1,'b':2})"),
+    Exercicio(255, "duckdb", "map_keys com filtro",
+              "Das chaves de `MAP {'x':1,'yy':2,'z':3}`, fique só com as de 1 letra "
+              "(`list_filter(map_keys(...), k -> length(k) = 1)`) e conte com `len`. Uma coluna: `qtd`.",
+              "len(list_filter(map_keys(MAP {'x':1,'yy':2,'z':3}), k -> length(k) = 1))",
+              "SELECT len(list_filter(map_keys(MAP {'x':1,'yy':2,'z':3}), k -> length(k) = 1)) AS qtd"),
+    Exercicio(256, "duckdb", "list_bool_and",
+              "Diga se todos os itens de `[true, true, false]` são verdadeiros com `list_bool_and`. "
+              "Uma coluna: `todos`.",
+              "list_bool_and([true, true, false])",
+              "SELECT list_bool_and([true, true, false]) AS todos"),
+    Exercicio(257, "duckdb", "list_bool_or",
+              "Diga se algum item de `[false, false, true]` é verdadeiro com `list_bool_or`. "
+              "Uma coluna: `algum`.",
+              "list_bool_or([false, false, true])",
+              "SELECT list_bool_or([false, false, true]) AS algum"),
+    Exercicio(258, "duckdb", "list_aggregate com string_agg",
+              "Junte `['a','b','c']` com `-` usando `list_aggregate(lista, 'string_agg', '-')`. "
+              "Uma coluna: `txt`.",
+              "list_aggregate(['a','b','c'], 'string_agg', '-')",
+              "SELECT list_aggregate(['a','b','c'], 'string_agg', '-') AS txt"),
+    Exercicio(259, "duckdb", "list_position",
+              "Ache a posição do `'c'` em `['a','b','c']` com `list_position`. Uma coluna: `pos`.",
+              "list_position(['a','b','c'], 'c')",
+              "SELECT list_position(['a','b','c'], 'c') AS pos"),
+    Exercicio(260, "duckdb", "list_aggregate com max por vaga",
+              "Para as vagas de `id` 1 a 3, ache o maior tamanho de nome de skill com "
+              "`list_aggregate(list(length(skill)), 'max')`. Colunas: `id`, `maior`. Ordem por `id`.",
+              "list_aggregate(list(length(skill)), 'max')",
+              "SELECT id, list_aggregate(list(length(skill)), 'max') AS maior FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
 ]
