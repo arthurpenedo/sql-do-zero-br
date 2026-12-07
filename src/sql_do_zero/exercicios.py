@@ -1589,4 +1589,54 @@ EXERCICIOS: list[Exercicio] = [
               "list_aggregate(list(length(skill)), 'min')",
               "SELECT id, list_aggregate(list(length(skill)), 'min') AS menor FROM vaga_skill "
               "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(271, "duckdb", "list_aggregate com bit_and",
+              "Faça o E bit a bit dos itens de `[12, 10]` com `list_aggregate(lista, 'bit_and')`. "
+              "Uma coluna: `r`.",
+              "list_aggregate([12, 10], 'bit_and')",
+              "SELECT list_aggregate([12, 10], 'bit_and') AS r"),
+    Exercicio(272, "duckdb", "list_aggregate com bit_or",
+              "Faça o OU bit a bit dos itens de `[1, 2, 4]` com `list_aggregate(lista, 'bit_or')`. "
+              "Uma coluna: `r`.",
+              "list_aggregate([1, 2, 4], 'bit_or')",
+              "SELECT list_aggregate([1, 2, 4], 'bit_or') AS r"),
+    Exercicio(273, "duckdb", "list_has_all com map_keys",
+              "Confira se as chaves do mapa `MAP {'a': 1, 'b': 2}` contêm `['a', 'b']` com "
+              "`list_has_all(map_keys(mapa), lista)`. Uma coluna: `tem`.",
+              "list_has_all(map_keys(MAP {'a': 1, 'b': 2}), ['a', 'b'])",
+              "SELECT list_has_all(map_keys(MAP {'a': 1, 'b': 2}), ['a', 'b']) AS tem"),
+    Exercicio(274, "duckdb", "struct_extract",
+              "Pegue o campo `y` de `{'x': 5, 'y': 7}` com `struct_extract`. Uma coluna: `y`.",
+              "struct_extract({'x': 5, 'y': 7}, 'y')",
+              "SELECT struct_extract({'x': 5, 'y': 7}, 'y') AS y"),
+    Exercicio(275, "duckdb", "list_apply com índice",
+              "Multiplique cada item de `[10, 20, 30]` pela posição dele (começa em 1) com "
+              "`list_apply(lista, (x, i) -> ...)`. Uma coluna: `r`.",
+              "list_apply([10, 20, 30], (x, i) -> x * i)",
+              "SELECT list_apply([10, 20, 30], (x, i) -> x * i) AS r"),
+    Exercicio(276, "duckdb", "map_values com filtro",
+              "Nos valores do mapa `MAP {'a': 1, 'b': 5}`, conte os maiores que 2 com `map_values`, "
+              "`list_filter` e `len`. Uma coluna: `n`.",
+              "len(list_filter(map_values(MAP {'a': 1, 'b': 5}), x -> x > 2))",
+              "SELECT len(list_filter(map_values(MAP {'a': 1, 'b': 5}), x -> x > 2)) AS n"),
+    Exercicio(277, "duckdb", "list_aggregate com bit_xor",
+              "Faça o OU exclusivo bit a bit dos itens de `[5, 3]` com `list_aggregate(lista, 'bit_xor')`. "
+              "Uma coluna: `r`.",
+              "list_aggregate([5, 3], 'bit_xor')",
+              "SELECT list_aggregate([5, 3], 'bit_xor') AS r"),
+    Exercicio(278, "duckdb", "list_aggregate com avg",
+              "Calcule a média de `[1, 2, 3, 4]` com `list_aggregate(lista, 'avg')`. Uma coluna: `media`.",
+              "list_aggregate([1, 2, 3, 4], 'avg')",
+              "SELECT list_aggregate([1, 2, 3, 4], 'avg') AS media"),
+    Exercicio(279, "duckdb", "list_aggregate com max por vaga",
+              "Para as vagas de `id` 1 a 3, ache a maior skill (ordem alfabética) com "
+              "`list_aggregate(list(skill), 'max')`. Colunas: `id`, `maior`. Ordem por `id`.",
+              "list_aggregate(list(skill), 'max')",
+              "SELECT id, list_aggregate(list(skill), 'max') AS maior FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(280, "duckdb", "list_aggregate com bit_or por vaga",
+              "Para as vagas de `id` 1 a 3, faça o OU bit a bit dos tamanhos dos nomes de skill com "
+              "`list_aggregate(list(length(skill)), 'bit_or')`. Colunas: `id`, `r`. Ordem por `id`.",
+              "list_aggregate(list(length(skill)), 'bit_or')",
+              "SELECT id, list_aggregate(list(length(skill)), 'bit_or') AS r FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
 ]
