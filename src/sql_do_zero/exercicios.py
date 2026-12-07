@@ -1639,4 +1639,62 @@ EXERCICIOS: list[Exercicio] = [
               "list_aggregate(list(length(skill)), 'bit_or')",
               "SELECT id, list_aggregate(list(length(skill)), 'bit_or') AS r FROM vaga_skill "
               "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(281, "duckdb", "list_aggregate com bit_and",
+              "Faça o E bit a bit dos itens de `[12, 10, 14]` com `list_aggregate(lista, 'bit_and')`. "
+              "Uma coluna: `r`.",
+              "list_aggregate([12, 10, 14], 'bit_and')",
+              "SELECT list_aggregate([12, 10, 14], 'bit_and') AS r"),
+    Exercicio(282, "duckdb", "map_keys com list_sort",
+              "Liste as chaves do mapa `MAP {'b': 2, 'a': 1, 'c': 3}` em ordem alfabética, juntando "
+              "`map_keys` e `list_sort`. Uma coluna: `chaves`.",
+              "list_sort(map_keys(mapa))",
+              "SELECT list_sort(map_keys(MAP {'b': 2, 'a': 1, 'c': 3})) AS chaves"),
+    Exercicio(283, "duckdb", "Primeira chave do mapa por vaga",
+              "Para as vagas de `id` 1 a 3, monte um mapa `skill -> tamanho do nome` com "
+              "`map(list(skill), list(length(skill)))` e pegue a primeira chave em ordem alfabética "
+              "(`list_sort`, `map_keys` e `list_extract`). Colunas: `id`, `primeira`. Ordem por `id`.",
+              "list_extract(list_sort(map_keys(map(...))), 1)",
+              "SELECT id, list_extract(list_sort(map_keys(map(list(skill), list(length(skill))))), 1) "
+              "AS primeira FROM vaga_skill WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(284, "duckdb", "struct_pack com struct_extract",
+              "Monte uma struct com `nome := 'Ana'` e `idade := 30` usando `struct_pack` e extraia a "
+              "idade com `struct_extract`. Uma coluna: `idade`.",
+              "struct_extract(struct_pack(nome := 'Ana', idade := 30), 'idade')",
+              "SELECT struct_extract(struct_pack(nome := 'Ana', idade := 30), 'idade') AS idade"),
+    Exercicio(285, "duckdb", "struct_pack com struct_extract por vaga",
+              "Para as vagas de `id` 1 a 3, empacote `n := count(*)` e `maior := max(skill)` em uma "
+              "struct com `struct_pack` e extraia só o `n` com `struct_extract`. "
+              "Colunas: `id`, `n`. Ordem por `id`.",
+              "struct_extract(struct_pack(n := count(*), maior := max(skill)), 'n')",
+              "SELECT id, struct_extract(struct_pack(n := count(*), maior := max(skill)), 'n') AS n "
+              "FROM vaga_skill WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(286, "duckdb", "list_apply com list_sum",
+              "Eleve ao quadrado cada item de `[1, 2, 3]` com `list_apply` e some o resultado com "
+              "`list_sum`. Uma coluna: `soma`.",
+              "list_sum(list_apply([1, 2, 3], x -> x * x))",
+              "SELECT list_sum(list_apply([1, 2, 3], x -> x * x)) AS soma"),
+    Exercicio(287, "duckdb", "list_apply com list_sum por vaga",
+              "Para as vagas de `id` 1 a 3, some o tamanho dos nomes de skill com "
+              "`list_sum(list_apply(list(skill), s -> length(s)))`. Colunas: `id`, `soma`. "
+              "Ordem por `id`.",
+              "list_sum(list_apply(list(skill), s -> length(s)))",
+              "SELECT id, list_sum(list_apply(list(skill), s -> length(s))) AS soma FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(288, "duckdb", "list_has_all com list_distinct",
+              "Diga se a lista `[1, 2, 2, 3]`, sem repetidos (`list_distinct`), contém todos os itens "
+              "de `[1, 3]` (`list_has_all`). Uma coluna: `tem`.",
+              "list_has_all(list_distinct([1, 2, 2, 3]), [1, 3])",
+              "SELECT list_has_all(list_distinct([1, 2, 2, 3]), [1, 3]) AS tem"),
+    Exercicio(289, "duckdb", "list_has_all com list_distinct por vaga",
+              "Para as vagas de `id` 1 a 5, diga se a vaga pede `Python` e `SQL` ao mesmo tempo com "
+              "`list_has_all(list_distinct(list(skill)), ['Python', 'SQL'])`. Colunas: `id`, `tem`. "
+              "Ordem por `id`.",
+              "list_has_all(list_distinct(list(skill)), ['Python', 'SQL'])",
+              "SELECT id, list_has_all(list_distinct(list(skill)), ['Python', 'SQL']) AS tem "
+              "FROM vaga_skill WHERE id <= 5 GROUP BY id ORDER BY id", True),
+    Exercicio(290, "duckdb", "list_aggregate com median",
+              "Ache a mediana de `[1, 2, 3, 10]` com `list_aggregate(lista, 'median')`. "
+              "Uma coluna: `mediana`.",
+              "list_aggregate([1, 2, 3, 10], 'median')",
+              "SELECT list_aggregate([1, 2, 3, 10], 'median') AS mediana"),
 ]
