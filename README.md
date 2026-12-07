@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/arthurpenedo/sql-do-zero-br/actions/workflows/ci.yml/badge.svg)
 
-290 exercícios de SQL sobre **vagas reais de tecnologia**, com correção automática em DuckDB. Zero instalação de banco, zero custo.
+300 exercícios de SQL sobre **vagas reais de tecnologia**, com correção automática em DuckDB. Zero instalação de banco, zero custo.
 
 ## O problema
 
@@ -12,8 +12,9 @@ SQL aparece em 87 das 214 vagas do conjunto de dados (41%) e é pedido em 50% da
 
 ## O que faz
 
-- 290 exercícios em 19 níveis, do `SELECT` básico a junções, CTE, funções de janela, `ROLLUP`, datas, texto e
-  150 exercícios de recursos próprios do DuckDB (listas, mapas, structs, `QUALIFY`, `PIVOT`, `ASOF JOIN`).
+- 300 exercícios em 19 níveis, do `SELECT` básico a junções, CTE, funções de janela, `ROLLUP`, datas, texto e
+  160 exercícios de recursos próprios do DuckDB (listas, mapas, structs, `QUALIFY`, `PIVOT`, `ASOF JOIN`;
+  agora também `list_filter` e `list_aggregate` com `mode`, `var_pop`, `sum`, `min` e `max`).
   A lista completa está na tabela [Os 19 níveis](#os-19-níveis-sql-do-zero-niveis-imprime-o-mesmo).
 - Página estática com os enunciados e o gabarito escondido (`sql-do-zero demo`), publicada pelo `pagina.yml`. Tem filtro por nível feito só com CSS (sem JavaScript).
 - Duas tabelas: `vagas` (214 linhas) e `vaga_skill` (uma linha por vaga e skill), dados públicos do radar em 19/10/2026.
@@ -25,7 +26,7 @@ SQL aparece em 87 das 214 vagas do conjunto de dados (41%) e é pedido em 50% da
 
 ```bash
 pip install -e ".[dev]"
-sql-do-zero listar            # os 290 exercícios
+sql-do-zero listar            # os 300 exercícios
 sql-do-zero niveis            # os 19 níveis, com contagem e números
 sql-do-zero ver 6             # enunciado e dica
 sql-do-zero sortear --nivel case   # um exercício aleatório (--semente 3 repete o sorteio)
@@ -35,7 +36,7 @@ sql-do-zero corrigir 6 minha.sql
 sql-do-zero corrigir --todos respostas/ --tentativas progresso.json
 sql-do-zero gabarito 6        # só depois de tentar
 sql-do-zero progresso progresso.json   # acertos, pendentes e média de tentativas por nível
-sql-do-zero medir             # confere que os 290 gabaritos se corrigem sozinhos
+sql-do-zero medir             # confere que os 300 gabaritos se corrigem sozinhos
 sql-do-zero demo              # gera site/index.html (enunciados, gabarito escondido)
 ```
 
@@ -61,7 +62,7 @@ sql-do-zero demo              # gera site/index.html (enunciados, gabarito escon
 | junções | 10 | 101, 102, 103, 104, 105, 106, 107, 108, 109, 110 |
 | texto | 10 | 111, 112, 113, 114, 115, 116, 117, 118, 119, 120 |
 | ranking | 10 | 131, 132, 133, 134, 135, 136, 137, 138, 139, 140 |
-| duckdb | 150 | 141 a 290 |
+| duckdb | 160 | 141 a 300 |
 
 ### Exemplo do `progresso`
 
@@ -83,7 +84,7 @@ Próximo a tentar: 2, 3, 4, 5, 7
 
 ## Números medidos
 
-- 290/290 gabaritos corrigem como corretos (`sql-do-zero medir`); 331 testes passando, rodando no CI (Python 3.11 e 3.13).
+- 300/300 gabaritos corrigem como corretos (`sql-do-zero medir`); 341 testes passando, rodando no CI (Python 3.11 e 3.13).
 - Dados: 214 vagas, 129 empresas, 69 remotas (32,2%).
 
 ## Limites

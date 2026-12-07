@@ -1697,4 +1697,57 @@ EXERCICIOS: list[Exercicio] = [
               "Uma coluna: `mediana`.",
               "list_aggregate([1, 2, 3, 10], 'median')",
               "SELECT list_aggregate([1, 2, 3, 10], 'median') AS mediana"),
+    Exercicio(291, "duckdb", "list_aggregate com mode",
+              "Ache o valor que mais aparece em `[1, 2, 2, 3, 3, 3]` com `list_aggregate(lista, 'mode')`. "
+              "Uma coluna: `moda`.",
+              "list_aggregate([1, 2, 2, 3, 3, 3], 'mode')",
+              "SELECT list_aggregate([1, 2, 2, 3, 3, 3], 'mode') AS moda"),
+    Exercicio(292, "duckdb", "list_aggregate com mode por vaga",
+              "Para as vagas de `id` 1 a 3, ache o tamanho de skill mais comum com "
+              "`list_aggregate(list(length(skill)), 'mode')`. Colunas: `id`, `moda`. Ordem por `id`.",
+              "list_aggregate(list(length(skill)), 'mode')",
+              "SELECT id, list_aggregate(list(length(skill)), 'mode') AS moda FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(293, "duckdb", "list_aggregate com var_pop",
+              "Calcule a variância populacional de `[2, 4, 4, 4, 5, 5, 7, 9]` com "
+              "`list_aggregate(lista, 'var_pop')`. Uma coluna: `variancia`.",
+              "list_aggregate([2, 4, 4, 4, 5, 5, 7, 9], 'var_pop')",
+              "SELECT list_aggregate([2, 4, 4, 4, 5, 5, 7, 9], 'var_pop') AS variancia"),
+    Exercicio(294, "duckdb", "list_filter",
+              "Deixe só os números pares de `[1, 2, 3, 4, 5, 6]` com `list_filter(lista, x -> x % 2 = 0)`. "
+              "Uma coluna: `pares`.",
+              "list_filter([1, 2, 3, 4, 5, 6], x -> x % 2 = 0)",
+              "SELECT list_filter([1, 2, 3, 4, 5, 6], x -> x % 2 = 0) AS pares"),
+    Exercicio(295, "duckdb", "list_filter por vaga",
+              "Para as vagas de `id` 1 a 3, conte as skills com nome de mais de 6 letras com "
+              "`len(list_filter(list(skill), s -> length(s) > 6))`. Colunas: `id`, `longas`. "
+              "Ordem por `id`.",
+              "len(list_filter(list(skill), s -> length(s) > 6))",
+              "SELECT id, len(list_filter(list(skill), s -> length(s) > 6)) AS longas FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(296, "duckdb", "list_aggregate com sum",
+              "Some `[5, 8, 1]` com `list_aggregate(lista, 'sum')`. Uma coluna: `soma`.",
+              "list_aggregate([5, 8, 1], 'sum')",
+              "SELECT list_aggregate([5, 8, 1], 'sum') AS soma"),
+    Exercicio(297, "duckdb", "list_aggregate com sum por vaga",
+              "Para as vagas de `id` 1 a 3, some o tamanho dos nomes de skill com "
+              "`list_aggregate(list(length(skill)), 'sum')`. Colunas: `id`, `soma`. Ordem por `id`.",
+              "list_aggregate(list(length(skill)), 'sum')",
+              "SELECT id, list_aggregate(list(length(skill)), 'sum') AS soma FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(298, "duckdb", "list_aggregate com min de texto",
+              "Ache a primeira palavra em ordem alfabética de `['b', 'a', 'c']` com "
+              "`list_aggregate(lista, 'min')`. Uma coluna: `menor`.",
+              "list_aggregate(['b', 'a', 'c'], 'min')",
+              "SELECT list_aggregate(['b', 'a', 'c'], 'min') AS menor"),
+    Exercicio(299, "duckdb", "list_filter com list_sum",
+              "Some só os números maiores que 3 de `[1, 2, 3, 4, 5, 6]` com "
+              "`list_sum(list_filter(lista, x -> x > 3))`. Uma coluna: `soma`.",
+              "list_sum(list_filter([1, 2, 3, 4, 5, 6], x -> x > 3))",
+              "SELECT list_sum(list_filter([1, 2, 3, 4, 5, 6], x -> x > 3)) AS soma"),
+    Exercicio(300, "duckdb", "list_aggregate com max de texto",
+              "Ache a última palavra em ordem alfabética de `['b', 'a', 'c']` com "
+              "`list_aggregate(lista, 'max')`. Uma coluna: `maior`.",
+              "list_aggregate(['b', 'a', 'c'], 'max')",
+              "SELECT list_aggregate(['b', 'a', 'c'], 'max') AS maior"),
 ]
