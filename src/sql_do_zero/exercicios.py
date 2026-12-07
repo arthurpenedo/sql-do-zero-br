@@ -1750,4 +1750,57 @@ EXERCICIOS: list[Exercicio] = [
               "`list_aggregate(lista, 'max')`. Uma coluna: `maior`.",
               "list_aggregate(['b', 'a', 'c'], 'max')",
               "SELECT list_aggregate(['b', 'a', 'c'], 'max') AS maior"),
+    Exercicio(301, "duckdb", "list_aggregate com median",
+              "Ache a mediana de `[1, 3, 5, 7, 100]` com `list_aggregate(lista, 'median')`. "
+              "Uma coluna: `mediana`.",
+              "list_aggregate([1, 3, 5, 7, 100], 'median')",
+              "SELECT list_aggregate([1, 3, 5, 7, 100], 'median') AS mediana"),
+    Exercicio(302, "duckdb", "list_aggregate com median por vaga",
+              "Para as vagas de `id` 1 a 3, ache a mediana do tamanho dos nomes de skill com "
+              "`list_aggregate(list(length(skill)), 'median')`. Colunas: `id`, `mediana`. Ordem por `id`.",
+              "list_aggregate(list(length(skill)), 'median')",
+              "SELECT id, list_aggregate(list(length(skill)), 'median') AS mediana FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(303, "duckdb", "list_aggregate com bool_and",
+              "Descubra se todos os números de `[2, 4, 6]` são pares com "
+              "`list_aggregate(list_transform(lista, x -> x % 2 = 0), 'bool_and')`. "
+              "Uma coluna: `todos_pares`.",
+              "list_aggregate(list_transform([2, 4, 6], x -> x % 2 = 0), 'bool_and')",
+              "SELECT list_aggregate(list_transform([2, 4, 6], x -> x % 2 = 0), 'bool_and') AS todos_pares"),
+    Exercicio(304, "duckdb", "list_aggregate com bool_or",
+              "Descubra se algum número de `[1, 3, 4]` é par com "
+              "`list_aggregate(list_transform(lista, x -> x % 2 = 0), 'bool_or')`. "
+              "Uma coluna: `algum_par`.",
+              "list_aggregate(list_transform([1, 3, 4], x -> x % 2 = 0), 'bool_or')",
+              "SELECT list_aggregate(list_transform([1, 3, 4], x -> x % 2 = 0), 'bool_or') AS algum_par"),
+    Exercicio(305, "duckdb", "list_reverse",
+              "Inverta a ordem de `[1, 2, 3]` com `list_reverse`. Uma coluna: `invertida`.",
+              "list_reverse([1, 2, 3])",
+              "SELECT list_reverse([1, 2, 3]) AS invertida"),
+    Exercicio(306, "duckdb", "list_distinct com len",
+              "Conte quantos valores diferentes há em `[1, 1, 2, 3, 3]` com `len(list_distinct(lista))`. "
+              "Uma coluna: `diferentes`.",
+              "len(list_distinct([1, 1, 2, 3, 3]))",
+              "SELECT len(list_distinct([1, 1, 2, 3, 3])) AS diferentes"),
+    Exercicio(307, "duckdb", "list_position",
+              "Ache a posição (começa em 1) de `'c'` em `['a', 'b', 'c']` com `list_position`. "
+              "Uma coluna: `posicao`.",
+              "list_position(['a', 'b', 'c'], 'c')",
+              "SELECT list_position(['a', 'b', 'c'], 'c') AS posicao"),
+    Exercicio(308, "duckdb", "list_aggregate com count por vaga",
+              "Para as vagas de `id` 1 a 3, conte as skills com "
+              "`list_aggregate(list(skill), 'count')`. Colunas: `id`, `total`. Ordem por `id`.",
+              "list_aggregate(list(skill), 'count')",
+              "SELECT id, list_aggregate(list(skill), 'count') AS total FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(309, "duckdb", "list_aggregate com avg",
+              "Calcule a média de `[2, 4, 9]` com `list_aggregate(lista, 'avg')`. "
+              "Uma coluna: `media`.",
+              "list_aggregate([2, 4, 9], 'avg')",
+              "SELECT list_aggregate([2, 4, 9], 'avg') AS media"),
+    Exercicio(310, "duckdb", "list_sort com list_reverse",
+              "Ordene `[3, 1, 2]` do maior para o menor com `list_reverse(list_sort(lista))`. "
+              "Uma coluna: `ordenada`.",
+              "list_reverse(list_sort([3, 1, 2]))",
+              "SELECT list_reverse(list_sort([3, 1, 2])) AS ordenada"),
 ]
