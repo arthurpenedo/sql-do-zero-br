@@ -12,9 +12,9 @@ SQL aparece em 87 das 214 vagas do conjunto de dados (41%) e é pedido em 50% da
 
 ## O que faz
 
-- 290 exercícios em 19 níveis (mais 150 em **duckdb**: `list_aggregate` com `bit_and`/`median`, `map_keys` com `list_sort` (também por vaga), `struct_pack` com `struct_extract` (também por vaga), `list_apply` com `list_sum` (também por vaga), `list_has_all` com `list_distinct` (também por vaga); antes: `list_aggregate` com `bit_and`/`bit_or`/`bit_xor`/`avg`/`max` (também por vaga), `list_has_all` com `map_keys`, `struct_extract`, `list_apply` com índice, `map_values` com filtro; antes: `flatten`, `list_aggregate` com `count`/`last`/`first`/`product`/`stddev_pop`/`min` (também por vaga); antes: `list_sort` com `NULLS LAST`/`NULLS FIRST`, `list_aggregate` com `histogram`/`string_agg`/`max`, `unnest` de struct, `map_keys` com filtro, `list_bool_and`/`list_bool_or`, `list_position`; antes: `list_zip`, `list_reduce` (também com `GROUP BY`), `list_transform` com índice, `map_from_entries`, `struct_update`/`struct_insert`, `list_resize`; antes: `list_distinct`, `list_has_any`/`list_has_all`, `array_to_string`, `list_position`, `map_entries`, `list_concat`; antes: `bool_and`/`bool_or`, `map_extract`, `list_filter` com lambda, `struct_pack`, `string_split_regex`; antes: `max_by`/`min_by` (também com `GROUP BY`), `map_values`, `map_keys`, `list_slice` com passo, `string_agg` com `FILTER`, `QUALIFY` com `rank`, `list_aggregate` com `min`/`first`; antes: `list_aggregate` com `mode`/`sum`/`count`/`last`, `map_concat`, `string_agg` com `DISTINCT`, `list_reverse_sort`, `array_slice`, `QUALIFY` com `row_number`, `list_distinct`; antes: `list_aggregate` com `median`, `map_from_entries`, `epoch`, `unnest` recursivo, `array_to_string`, `list_intersect`, `list_unique`, `strpos`, `list_concat`, `list_min`/`list_max`; antes: `map_entries` com `histogram`, `struct_extract`, `list_aggregate` com `string_agg`, lista com `FILTER`, `date_part`, `list_distinct`, `list_position`, `list_has_any`, `greatest` e `regexp_split_to_array`; antes: `list_zip`, `map_keys`, `string_split` com `UNNEST`, `regexp_replace` com grupos, `struct_pack`, `list_contains`, fatia de lista, `list_reduce`, `bool_or`/`bool_and` e `COUNT FILTER`; antes: `histogram` e `element_at` em mapas, struct aninhado, `unnest` de struct, `regexp_extract_all`, amostra com semente, `list_sort`, `list_transform`, `FROM` primeiro e `median`; antes: LATERAL, UNNEST, `list_filter` com lambda, `list_aggregate`, `COLUMNS(regex)`, ASOF JOIN, `arg_min`, EXCLUDE com REPLACE, `generate_series` e struct; antes, 10 com QUALIFY, GROUPING SETS, CUBE, PIVOT e UNPIVOT nativos, `SELECT * EXCLUDE`, `GROUP BY ALL` e `list` com ORDER BY; antes: 10 em **ranking**: NTILE, DENSE_RANK, PERCENT_RANK, CUME_DIST, FIRST_VALUE, LEAD, média móvel, top-N por grupo e pivô com CASE; antes: 10 em **datas**: `date_trunc`, `date_diff`, `strftime`, `INTERVAL`, `dayofweek` e janelas por dia; antes: **texto**: LIKE/ILIKE, regexp, `split_part`, `length` e `string_agg`; antes: **junções**: auto-junção, junção dupla e LEFT JOIN; antes: **case**: CASE WHEN em contagem condicional, faixas, ORDER BY e prioridade; antes: **derivadas**: subconsulta no FROM, IN, NOT IN e `>= ALL`; **cte**: WITH, várias CTEs, WITH RECURSIVE; **rollup**: GROUP BY ROLLUP, GROUPING e total geral; antes: **janelas**: ROW_NUMBER, RANK, LAG, soma acumulada; **correlacionada**: subconsulta correlacionada, EXISTS e NOT EXISTS; antes: **nulos**: IS NULL, COALESCE, auto-junção; **união**: UNION e UNION ALL): **básico** (SELECT, WHERE, ORDER BY), **agrupar** (GROUP BY, HAVING),
-  **junção** (JOIN, LEFT JOIN), **avançado** (CASE, CTE, funções de janela), **datas** (intervalos,
-  `strftime`, média móvel) e **subconsultas** (IN, EXISTS, correlacionadas).
+- 290 exercícios em 19 níveis, do `SELECT` básico a junções, CTE, funções de janela, `ROLLUP`, datas, texto e
+  150 exercícios de recursos próprios do DuckDB (listas, mapas, structs, `QUALIFY`, `PIVOT`, `ASOF JOIN`).
+  A lista completa está na tabela [Os 19 níveis](#os-19-níveis-sql-do-zero-niveis-imprime-o-mesmo).
 - Página estática com os enunciados e o gabarito escondido (`sql-do-zero demo`), publicada pelo `pagina.yml`. Tem filtro por nível feito só com CSS (sem JavaScript).
 - Duas tabelas: `vagas` (214 linhas) e `vaga_skill` (uma linha por vaga e skill), dados públicos do radar em 19/10/2026.
 - Corretor: roda a sua consulta e o gabarito, compara colunas, linhas e valores e diz **onde** diferiu.
@@ -26,7 +26,7 @@ SQL aparece em 87 das 214 vagas do conjunto de dados (41%) e é pedido em 50% da
 ```bash
 pip install -e ".[dev]"
 sql-do-zero listar            # os 290 exercícios
-sql-do-zero niveis            # os 18 níveis, com contagem e números
+sql-do-zero niveis            # os 19 níveis, com contagem e números
 sql-do-zero ver 6             # enunciado e dica
 sql-do-zero sortear --nivel case   # um exercício aleatório (--semente 3 repete o sorteio)
 sql-do-zero dica 6            # só a dica, sem o enunciado
@@ -39,7 +39,7 @@ sql-do-zero medir             # confere que os 290 gabaritos se corrigem sozinho
 sql-do-zero demo              # gera site/index.html (enunciados, gabarito escondido)
 ```
 
-### Os 18 níveis (`sql-do-zero niveis` imprime o mesmo)
+### Os 19 níveis (`sql-do-zero niveis` imprime o mesmo)
 
 | Nível | Exercícios | Números |
 |---|---|---|
