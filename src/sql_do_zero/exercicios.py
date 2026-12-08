@@ -1803,4 +1803,54 @@ EXERCICIOS: list[Exercicio] = [
               "Uma coluna: `ordenada`.",
               "list_reverse(list_sort([3, 1, 2]))",
               "SELECT list_reverse(list_sort([3, 1, 2])) AS ordenada"),
+    Exercicio(311, "duckdb", "list_inner_product",
+              "Calcule o produto interno de `[1, 2, 3]` e `[4, 5, 6]` com `list_inner_product`. "
+              "Uma coluna: `produto`.",
+              "list_inner_product([1, 2, 3], [4, 5, 6])",
+              "SELECT list_inner_product([1, 2, 3], [4, 5, 6]) AS produto"),
+    Exercicio(312, "duckdb", "list_select",
+              "Pegue os itens das posições 1 e 3 de `['a', 'b', 'c', 'd']` com `list_select`. "
+              "Uma coluna: `escolhidas`.",
+              "list_select(['a', 'b', 'c', 'd'], [1, 3])",
+              "SELECT list_select(['a', 'b', 'c', 'd'], [1, 3]) AS escolhidas"),
+    Exercicio(313, "duckdb", "list_where",
+              "Mantenha de `['a', 'b', 'c']` só os itens marcados `[true, false, true]` com `list_where`. "
+              "Uma coluna: `filtradas`.",
+              "list_where(['a', 'b', 'c'], [true, false, true])",
+              "SELECT list_where(['a', 'b', 'c'], [true, false, true]) AS filtradas"),
+    Exercicio(314, "duckdb", "list_grade_up",
+              "Ache as posições que ordenariam `[30, 10, 20]` com `list_grade_up`. "
+              "Uma coluna: `posicoes`.",
+              "list_grade_up([30, 10, 20])",
+              "SELECT list_grade_up([30, 10, 20]) AS posicoes"),
+    Exercicio(315, "duckdb", "list_aggregate com mad",
+              "Calcule o desvio absoluto mediano de `[1, 2, 3, 4, 5]` com `list_aggregate(lista, 'mad')`. "
+              "Uma coluna: `desvio`.",
+              "list_aggregate([1, 2, 3, 4, 5], 'mad')",
+              "SELECT list_aggregate([1, 2, 3, 4, 5], 'mad') AS desvio"),
+    Exercicio(316, "duckdb", "list_aggregate com var_samp",
+              "Calcule a variância amostral de `[1, 2, 3, 4]` com `list_aggregate(lista, 'var_samp')`. "
+              "Uma coluna: `variancia`.",
+              "list_aggregate([1, 2, 3, 4], 'var_samp')",
+              "SELECT list_aggregate([1, 2, 3, 4], 'var_samp') AS variancia"),
+    Exercicio(317, "duckdb", "list_aggregate com entropy",
+              "Calcule a entropia de `[1, 1, 2, 2]` com `list_aggregate(lista, 'entropy')`. "
+              "Uma coluna: `entropia`.",
+              "list_aggregate([1, 1, 2, 2], 'entropy')",
+              "SELECT list_aggregate([1, 1, 2, 2], 'entropy') AS entropia"),
+    Exercicio(318, "duckdb", "list_aggregate com var_pop por vaga",
+              "Para as vagas de `id` 1 a 3, calcule a variância do tamanho dos nomes de skill com "
+              "`list_aggregate(list(length(skill)), 'var_pop')`. Colunas: `id`, `variancia`. Ordem por `id`.",
+              "list_aggregate(list(length(skill)), 'var_pop')",
+              "SELECT id, list_aggregate(list(length(skill)), 'var_pop') AS variancia FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(319, "duckdb", "list_cosine_similarity",
+              "Calcule a similaridade de cosseno de `[1, 0]` e `[1, 0]` com `list_cosine_similarity`. "
+              "Uma coluna: `similaridade`.",
+              "list_cosine_similarity([1, 0], [1, 0])",
+              "SELECT list_cosine_similarity([1, 0], [1, 0]) AS similaridade"),
+    Exercicio(320, "duckdb", "list_value",
+              "Monte a lista `[1, 2, 3]` com `list_value(1, 2, 3)`. Uma coluna: `lista`.",
+              "list_value(1, 2, 3)",
+              "SELECT list_value(1, 2, 3) AS lista"),
 ]
