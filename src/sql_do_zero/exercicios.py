@@ -1904,4 +1904,55 @@ EXERCICIOS: list[Exercicio] = [
               "Uma coluna: `media`.",
               "list_aggregate([1, 2, 3, 4], 'mean')",
               "SELECT list_aggregate([1, 2, 3, 4], 'mean') AS media"),
+    Exercicio(331, "duckdb", "list_aggregate com bit_and",
+              "Calcule o E bit a bit de `[12, 10]` com `list_aggregate(lista, 'bit_and')`. "
+              "Uma coluna: `resultado`.",
+              "list_aggregate([12, 10], 'bit_and')",
+              "SELECT list_aggregate([12, 10], 'bit_and') AS resultado"),
+    Exercicio(332, "duckdb", "list_aggregate com bit_or",
+              "Calcule o OU bit a bit de `[12, 3]` com `list_aggregate(lista, 'bit_or')`. "
+              "Uma coluna: `resultado`.",
+              "list_aggregate([12, 3], 'bit_or')",
+              "SELECT list_aggregate([12, 3], 'bit_or') AS resultado"),
+    Exercicio(333, "duckdb", "list_aggregate com bit_xor",
+              "Calcule o OU exclusivo bit a bit de `[5, 3]` com `list_aggregate(lista, 'bit_xor')`. "
+              "Uma coluna: `resultado`.",
+              "list_aggregate([5, 3], 'bit_xor')",
+              "SELECT list_aggregate([5, 3], 'bit_xor') AS resultado"),
+    Exercicio(334, "duckdb", "list_aggregate com string_agg",
+              "Junte `['a', 'b', 'c']` com hífen usando `list_aggregate(lista, 'string_agg', '-')`. "
+              "Uma coluna: `texto`.",
+              "list_aggregate(['a', 'b', 'c'], 'string_agg', '-')",
+              "SELECT list_aggregate(['a', 'b', 'c'], 'string_agg', '-') AS texto"),
+    Exercicio(335, "duckdb", "list_aggregate com first",
+              "Pegue o primeiro valor de `[7, 8, 9]` com `list_aggregate(lista, 'first')`. "
+              "Uma coluna: `primeiro`.",
+              "list_aggregate([7, 8, 9], 'first')",
+              "SELECT list_aggregate([7, 8, 9], 'first') AS primeiro"),
+    Exercicio(336, "duckdb", "list_aggregate com last",
+              "Pegue o último valor de `[7, 8, 9]` com `list_aggregate(lista, 'last')`. "
+              "Uma coluna: `ultimo`.",
+              "list_aggregate([7, 8, 9], 'last')",
+              "SELECT list_aggregate([7, 8, 9], 'last') AS ultimo"),
+    Exercicio(337, "duckdb", "list_aggregate com favg",
+              "Calcule a média de `[1.5, 2.5]` com `list_aggregate(lista, 'favg')`. "
+              "Uma coluna: `media`.",
+              "list_aggregate([1.5, 2.5], 'favg')",
+              "SELECT list_aggregate([1.5, 2.5], 'favg') AS media"),
+    Exercicio(338, "duckdb", "list_aggregate com bit_or por vaga",
+              "Para as vagas de `id` 1 a 3, faça o OU bit a bit do tamanho dos nomes de skill com "
+              "`list_aggregate(list(length(skill)), 'bit_or')`. Colunas: `id`, `resultado`. Ordem por `id`.",
+              "list_aggregate(list(length(skill)), 'bit_or')",
+              "SELECT id, list_aggregate(list(length(skill)), 'bit_or') AS resultado FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(339, "duckdb", "list_aggregate com kurtosis",
+              "Calcule a curtose de `[1, 2, 3, 4, 5]` com `list_aggregate(lista, 'kurtosis')`. "
+              "Uma coluna: `curtose`.",
+              "list_aggregate([1, 2, 3, 4, 5], 'kurtosis')",
+              "SELECT list_aggregate([1, 2, 3, 4, 5], 'kurtosis') AS curtose"),
+    Exercicio(340, "duckdb", "list_aggregate com count e NULL",
+              "Conte os valores não nulos de `[1, NULL, 3]` com `list_aggregate(lista, 'count')`. "
+              "Uma coluna: `total`.",
+              "list_aggregate([1, NULL, 3], 'count')",
+              "SELECT list_aggregate([1, NULL, 3], 'count') AS total"),
 ]
