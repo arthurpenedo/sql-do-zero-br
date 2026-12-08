@@ -1853,4 +1853,55 @@ EXERCICIOS: list[Exercicio] = [
               "Monte a lista `[1, 2, 3]` com `list_value(1, 2, 3)`. Uma coluna: `lista`.",
               "list_value(1, 2, 3)",
               "SELECT list_value(1, 2, 3) AS lista"),
+    Exercicio(321, "duckdb", "list_cosine_distance",
+              "Calcule a distância de cosseno de `[1, 0]` e `[0, 1]` com `list_cosine_distance`. "
+              "Uma coluna: `distancia`.",
+              "list_cosine_distance([1, 0], [0, 1])",
+              "SELECT list_cosine_distance([1, 0], [0, 1]) AS distancia"),
+    Exercicio(322, "duckdb", "list_distance",
+              "Calcule a distância euclidiana de `[0, 0]` a `[3, 4]` com `list_distance`. "
+              "Uma coluna: `distancia`.",
+              "list_distance([0, 0], [3, 4])",
+              "SELECT list_distance([0, 0], [3, 4]) AS distancia"),
+    Exercicio(323, "duckdb", "list_negative_inner_product",
+              "Calcule o produto interno negativo de `[1, 2]` e `[3, 4]` com `list_negative_inner_product`. "
+              "Uma coluna: `produto`.",
+              "list_negative_inner_product([1, 2], [3, 4])",
+              "SELECT list_negative_inner_product([1, 2], [3, 4]) AS produto"),
+    Exercicio(324, "duckdb", "list_aggregate com approx_count_distinct",
+              "Conte os valores distintos de `[1, 2, 2, 3, 3, 3]` com `list_aggregate(lista, 'approx_count_distinct')`. "
+              "Uma coluna: `distintos`.",
+              "list_aggregate([1, 2, 2, 3, 3, 3], 'approx_count_distinct')",
+              "SELECT list_aggregate([1, 2, 2, 3, 3, 3], 'approx_count_distinct') AS distintos"),
+    Exercicio(325, "duckdb", "list_aggregate com sem",
+              "Calcule o erro padrão da média de `[1, 2, 3, 4]` com `list_aggregate(lista, 'sem')`. "
+              "Uma coluna: `erro`.",
+              "list_aggregate([1, 2, 3, 4], 'sem')",
+              "SELECT list_aggregate([1, 2, 3, 4], 'sem') AS erro"),
+    Exercicio(326, "duckdb", "list_aggregate com stddev_samp",
+              "Calcule o desvio padrão amostral de `[1, 2, 3, 4]` com `list_aggregate(lista, 'stddev_samp')`. "
+              "Uma coluna: `desvio`.",
+              "list_aggregate([1, 2, 3, 4], 'stddev_samp')",
+              "SELECT list_aggregate([1, 2, 3, 4], 'stddev_samp') AS desvio"),
+    Exercicio(327, "duckdb", "list_aggregate com stddev_samp por vaga",
+              "Para as vagas de `id` 1 a 3, calcule o desvio padrão amostral do tamanho dos nomes de skill com "
+              "`list_aggregate(list(length(skill)), 'stddev_samp')`. Colunas: `id`, `desvio`. Ordem por `id`.",
+              "list_aggregate(list(length(skill)), 'stddev_samp')",
+              "SELECT id, list_aggregate(list(length(skill)), 'stddev_samp') AS desvio FROM vaga_skill "
+              "WHERE id <= 3 GROUP BY id ORDER BY id", True),
+    Exercicio(328, "duckdb", "list_aggregate com fsum",
+              "Some `[0.1, 0.2, 0.3]` sem erro de arredondamento com `list_aggregate(lista, 'fsum')`. "
+              "Uma coluna: `soma`.",
+              "list_aggregate([0.1, 0.2, 0.3], 'fsum')",
+              "SELECT list_aggregate([0.1, 0.2, 0.3], 'fsum') AS soma"),
+    Exercicio(329, "duckdb", "list_aggregate com skewness",
+              "Calcule a assimetria de `[1, 2, 3, 4]` com `list_aggregate(lista, 'skewness')`. "
+              "Uma coluna: `assimetria`.",
+              "list_aggregate([1, 2, 3, 4], 'skewness')",
+              "SELECT list_aggregate([1, 2, 3, 4], 'skewness') AS assimetria"),
+    Exercicio(330, "duckdb", "list_aggregate com mean",
+              "Calcule a média de `[1, 2, 3, 4]` com `list_aggregate(lista, 'mean')`. "
+              "Uma coluna: `media`.",
+              "list_aggregate([1, 2, 3, 4], 'mean')",
+              "SELECT list_aggregate([1, 2, 3, 4], 'mean') AS media"),
 ]
