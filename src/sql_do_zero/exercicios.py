@@ -2054,4 +2054,54 @@ EXERCICIOS: list[Exercicio] = [
               "Uma coluna: `desvio`.",
               "mad(",
               "SELECT mad(x) AS desvio FROM (VALUES (1), (2), (3), (4), (10)) t(x)"),
+    Exercicio(361, "duckdb", "bool_and em valores soltos",
+              "Com os valores `true`, `true` e `false` (coluna `b`), diga se todos são verdadeiros com "
+              "`bool_and(b)`. Uma coluna: `todos`.",
+              "bool_and(",
+              "SELECT bool_and(b) AS todos FROM (VALUES (true), (true), (false)) t(b)"),
+    Exercicio(362, "duckdb", "bool_or com filtro de comparação",
+              "Com os valores 2, 4, 4, 4, 5, 5, 7 e 9 (coluna `x`), diga se algum é maior que 8 com "
+              "`bool_or(x > 8)`. Uma coluna: `algum`.",
+              "bool_or(",
+              "SELECT bool_or(x > 8) AS algum FROM (VALUES (2), (4), (4), (4), (5), (5), (7), (9)) t(x)"),
+    Exercicio(363, "duckdb", "kurtosis arredondada",
+              "Com os valores 2, 4, 4, 4, 5, 5, 7 e 9 (coluna `x`), calcule a curtose com `kurtosis(x)`, "
+              "arredondada a 4 casas com `round`. Uma coluna: `curtose`.",
+              "kurtosis(",
+              "SELECT round(kurtosis(x), 4) AS curtose FROM (VALUES (2), (4), (4), (4), (5), (5), (7), (9)) t(x)"),
+    Exercicio(364, "duckdb", "skewness arredondada",
+              "Com os valores 2, 4, 4, 4, 5, 5, 7 e 9 (coluna `x`), calcule a assimetria com `skewness(x)`, "
+              "arredondada a 4 casas com `round`. Uma coluna: `assimetria`.",
+              "skewness(",
+              "SELECT round(skewness(x), 4) AS assimetria FROM (VALUES (2), (4), (4), (4), (5), (5), (7), (9)) t(x)"),
+    Exercicio(365, "duckdb", "entropy arredondada",
+              "Com os valores 2, 4, 4, 4, 5, 5, 7 e 9 (coluna `x`), calcule a entropia com `entropy(x)`, "
+              "arredondada a 4 casas com `round`. Uma coluna: `entropia`.",
+              "entropy(",
+              "SELECT round(entropy(x), 4) AS entropia FROM (VALUES (2), (4), (4), (4), (5), (5), (7), (9)) t(x)"),
+    Exercicio(366, "duckdb", "histogram: contagens do mapa",
+              "Com os valores 2, 4, 4, 4, 5, 5, 7 e 9 (coluna `x`), monte o mapa com `histogram(x)` e devolva "
+              "a lista das contagens com `map_values`. Uma coluna: `contagens`.",
+              "map_values(",
+              "SELECT map_values(histogram(x)) AS contagens FROM (VALUES (2), (4), (4), (4), (5), (5), (7), (9)) t(x)"),
+    Exercicio(367, "duckdb", "list_aggregate com string_agg",
+              "Junte a lista `['b', 'a', 'c']` com `-` usando `list_aggregate(lista, 'string_agg', '-')`. "
+              "Uma coluna: `junto`.",
+              "list_aggregate(",
+              "SELECT list_aggregate(['b', 'a', 'c'], 'string_agg', '-') AS junto"),
+    Exercicio(368, "duckdb", "kurtosis_pop arredondada",
+              "Com os valores 2, 4, 4, 4, 5, 5, 7 e 9 (coluna `x`), calcule a curtose populacional com "
+              "`kurtosis_pop(x)`, arredondada a 4 casas com `round`. Uma coluna: `curtose`.",
+              "kurtosis_pop(",
+              "SELECT round(kurtosis_pop(x), 4) AS curtose FROM (VALUES (2), (4), (4), (4), (5), (5), (7), (9)) t(x)"),
+    Exercicio(369, "duckdb", "count_if com condição",
+              "Com os valores 2, 4, 4, 4, 5, 5, 7 e 9 (coluna `x`), conte os maiores que 4 com `count_if(x > 4)`. "
+              "Uma coluna: `maiores`.",
+              "count_if(",
+              "SELECT count_if(x > 4) AS maiores FROM (VALUES (2), (4), (4), (4), (5), (5), (7), (9)) t(x)"),
+    Exercicio(370, "duckdb", "list_aggregate com skewness",
+              "Calcule a assimetria da lista `[2, 4, 4, 4, 5, 5, 7, 9]` com `list_aggregate(lista, 'skewness')`, "
+              "arredondada a 4 casas com `round`. Uma coluna: `assimetria`.",
+              "list_aggregate(",
+              "SELECT round(list_aggregate([2, 4, 4, 4, 5, 5, 7, 9], 'skewness'), 4) AS assimetria"),
 ]
