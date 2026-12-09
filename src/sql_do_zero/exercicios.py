@@ -2005,4 +2005,53 @@ EXERCICIOS: list[Exercicio] = [
               "`regr_avgy(y, x)`. Uma coluna: `media_y`.",
               "regr_avgy(",
               "SELECT regr_avgy(y, x) AS media_y FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(351, "duckdb", "regr_count em pares de valores",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, conte os pares com "
+              "`regr_count(y, x)`. Uma coluna: `pares`.",
+              "regr_count(",
+              "SELECT regr_count(y, x) AS pares FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(352, "duckdb", "regr_sxx em pares de valores",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, calcule a soma dos quadrados "
+              "dos desvios de `x` com `regr_sxx(y, x)`. Uma coluna: `sxx`.",
+              "regr_sxx(",
+              "SELECT regr_sxx(y, x) AS sxx FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(353, "duckdb", "regr_syy em pares de valores",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, calcule a soma dos quadrados "
+              "dos desvios de `y` com `regr_syy(y, x)`. Uma coluna: `syy`.",
+              "regr_syy(",
+              "SELECT regr_syy(y, x) AS syy FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(354, "duckdb", "regr_sxy em pares de valores",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, calcule a soma dos produtos "
+              "dos desvios com `regr_sxy(y, x)`. Uma coluna: `sxy`.",
+              "regr_sxy(",
+              "SELECT regr_sxy(y, x) AS sxy FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(355, "duckdb", "covar_samp arredondada",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, calcule a covariância "
+              "amostral com `covar_samp(x, y)`, arredondada a 4 casas com `round`. Uma coluna: `covariancia`.",
+              "covar_samp(",
+              "SELECT round(covar_samp(x, y), 4) AS covariancia FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(356, "duckdb", "regr_avgx em pares de valores",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, calcule a média de `x` com "
+              "`regr_avgx(y, x)`. Uma coluna: `media_x`.",
+              "regr_avgx(",
+              "SELECT regr_avgx(y, x) AS media_x FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(357, "duckdb", "arg_max em pares de valores",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, pegue o `x` da linha em que "
+              "`y` é maior, com `arg_max(x, y)`. Uma coluna: `x_do_maior_y`.",
+              "arg_max(",
+              "SELECT arg_max(x, y) AS x_do_maior_y FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(358, "duckdb", "string_agg com ORDER BY decrescente",
+              "Junte as letras `a`, `c` e `b` (coluna `x`) com `-` usando `string_agg(x, '-' ORDER BY x DESC)`. "
+              "Uma coluna: `letras`.",
+              "string_agg(",
+              "SELECT string_agg(x, '-' ORDER BY x DESC) AS letras FROM (VALUES ('a'), ('c'), ('b')) t(x)"),
+    Exercicio(359, "duckdb", "product de uma coluna",
+              "Multiplique os valores 2, 3 e 4 (coluna `x`) com `product(x)`. Uma coluna: `produto`.",
+              "product(",
+              "SELECT product(x) AS produto FROM (VALUES (2), (3), (4)) t(x)"),
+    Exercicio(360, "duckdb", "mad (desvio absoluto mediano)",
+              "Calcule o desvio absoluto mediano de 1, 2, 3, 4 e 10 (coluna `x`) com `mad(x)`. "
+              "Uma coluna: `desvio`.",
+              "mad(",
+              "SELECT mad(x) AS desvio FROM (VALUES (1), (2), (3), (4), (10)) t(x)"),
 ]
