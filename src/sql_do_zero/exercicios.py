@@ -1955,4 +1955,54 @@ EXERCICIOS: list[Exercicio] = [
               "Uma coluna: `total`.",
               "list_aggregate([1, NULL, 3], 'count')",
               "SELECT list_aggregate([1, NULL, 3], 'count') AS total"),
+    Exercicio(341, "duckdb", "list_aggregate com approx_quantile",
+              "Calcule a mediana aproximada de `[1, 2, 3, 4, 5]` com `list_aggregate(lista, 'approx_quantile', 0.5)`. "
+              "Uma coluna: `mediana`.",
+              "list_aggregate([1, 2, 3, 4, 5], 'approx_quantile', 0.5)",
+              "SELECT list_aggregate([1, 2, 3, 4, 5], 'approx_quantile', 0.5) AS mediana"),
+    Exercicio(342, "duckdb", "list_aggregate com any_value",
+              "Pegue um valor qualquer de `['x', 'y', 'z']` com `list_aggregate(lista, 'any_value')`. "
+              "Uma coluna: `valor`.",
+              "list_aggregate(['x', 'y', 'z'], 'any_value')",
+              "SELECT list_aggregate(['x', 'y', 'z'], 'any_value') AS valor"),
+    Exercicio(343, "duckdb", "list_aggregate com quantile_cont",
+              "Calcule o primeiro quartil de `[1, 2, 3, 4, 5]` com `list_aggregate(lista, 'quantile_cont', 0.25)`. "
+              "Uma coluna: `q1`.",
+              "list_aggregate([1, 2, 3, 4, 5], 'quantile_cont', 0.25)",
+              "SELECT list_aggregate([1, 2, 3, 4, 5], 'quantile_cont', 0.25) AS q1"),
+    Exercicio(344, "duckdb", "list_aggregate com quantile_disc",
+              "Calcule a mediana discreta de `[3, 1, 2, 4]` com `list_aggregate(lista, 'quantile_disc', 0.5)`. "
+              "Uma coluna: `mediana`.",
+              "list_aggregate([3, 1, 2, 4], 'quantile_disc', 0.5)",
+              "SELECT list_aggregate([3, 1, 2, 4], 'quantile_disc', 0.5) AS mediana"),
+    Exercicio(345, "duckdb", "covar_pop em pares de valores",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, calcule a covariância "
+              "populacional com `covar_pop(x, y)`. Uma coluna: `cov`.",
+              "covar_pop(",
+              "SELECT covar_pop(x, y) AS cov FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(346, "duckdb", "regr_slope em pares de valores",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, calcule a inclinação da reta "
+              "com `regr_slope(y, x)`. Uma coluna: `inclinacao`.",
+              "regr_slope(",
+              "SELECT regr_slope(y, x) AS inclinacao FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(347, "duckdb", "regr_intercept em pares de valores",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, calcule onde a reta corta o eixo y "
+              "com `regr_intercept(y, x)`. Uma coluna: `intercepto`.",
+              "regr_intercept(",
+              "SELECT regr_intercept(y, x) AS intercepto FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(348, "duckdb", "corr arredondada",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, calcule a correlação com "
+              "`corr(x, y)`, arredondada a 4 casas com `round`. Uma coluna: `correlacao`.",
+              "corr(",
+              "SELECT round(corr(x, y), 4) AS correlacao FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(349, "duckdb", "regr_r2 arredondada",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, calcule o R² da reta com "
+              "`regr_r2(y, x)`, arredondado a 4 casas com `round`. Uma coluna: `r2`.",
+              "regr_r2(",
+              "SELECT round(regr_r2(y, x), 4) AS r2 FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
+    Exercicio(350, "duckdb", "regr_avgy em pares de valores",
+              "Com os pares `(1, 3), (2, 5), (3, 7), (4, 9)` nas colunas `x` e `y`, calcule a média de `y` com "
+              "`regr_avgy(y, x)`. Uma coluna: `media_y`.",
+              "regr_avgy(",
+              "SELECT regr_avgy(y, x) AS media_y FROM (VALUES (1, 3), (2, 5), (3, 7), (4, 9)) t(x, y)"),
 ]
