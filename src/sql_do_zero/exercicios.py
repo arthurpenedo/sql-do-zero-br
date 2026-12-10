@@ -2202,4 +2202,54 @@ EXERCICIOS: list[Exercicio] = [
               "Uma coluna: `pares`.",
               "list_zip(",
               "SELECT list_zip([1, 2, 3], ['a', 'b', 'c']) AS pares"),
+    Exercicio(391, "duckdb", "list_cosine_similarity de vetores iguais",
+              "Calcule a similaridade de cosseno entre `[1, 0]` e `[1, 0]` com `list_cosine_similarity`. "
+              "Uma coluna: `similar`.",
+              "list_cosine_similarity(",
+              "SELECT list_cosine_similarity([1, 0], [1, 0]) AS similar"),
+    Exercicio(392, "duckdb", "list_cosine_similarity de vetores perpendiculares",
+              "Calcule a similaridade de cosseno entre `[1, 0]` e `[0, 1]` com `list_cosine_similarity`. "
+              "Uma coluna: `similar`.",
+              "list_cosine_similarity(",
+              "SELECT list_cosine_similarity([1, 0], [0, 1]) AS similar"),
+    Exercicio(393, "duckdb", "list_inner_product: produto escalar",
+              "Calcule o produto escalar de `[1, 2, 3]` e `[4, 5, 6]` com `list_inner_product`. "
+              "Uma coluna: `escalar`.",
+              "list_inner_product(",
+              "SELECT list_inner_product([1, 2, 3], [4, 5, 6]) AS escalar"),
+    Exercicio(394, "duckdb", "list_resize aumenta a lista",
+              "Aumente a lista `[1, 2, 3]` para 5 posições com `list_resize` (as novas ficam NULL). "
+              "Uma coluna: `maior`.",
+              "list_resize(",
+              "SELECT list_resize([1, 2, 3], 5) AS maior"),
+    Exercicio(395, "duckdb", "list_resize corta a lista",
+              "Corte a lista `[1, 2, 3]` para 2 posições com `list_resize`. "
+              "Uma coluna: `menor`.",
+              "list_resize(",
+              "SELECT list_resize([1, 2, 3], 2) AS menor"),
+    Exercicio(396, "duckdb", "list_transform aplica uma função",
+              "Dobre cada valor da lista `[1, 2, 3]` com `list_transform` e a função `x -> x * 2`. "
+              "Uma coluna: `dobro`.",
+              "list_transform(",
+              "SELECT list_transform([1, 2, 3], x -> x * 2) AS dobro"),
+    Exercicio(397, "duckdb", "list_filter mantém só os pares",
+              "Mantenha só os números pares da lista `[1, 2, 3, 4]` com `list_filter` e `x -> x % 2 = 0`. "
+              "Uma coluna: `pares`.",
+              "list_filter(",
+              "SELECT list_filter([1, 2, 3, 4], x -> x % 2 = 0) AS pares"),
+    Exercicio(398, "duckdb", "list_reduce soma a lista",
+              "Some os valores da lista `[1, 2, 3, 4]` com `list_reduce` e `(a, b) -> a + b`. "
+              "Uma coluna: `soma`.",
+              "list_reduce(",
+              "SELECT list_reduce([1, 2, 3, 4], (a, b) -> a + b) AS soma"),
+    Exercicio(399, "duckdb", "array_to_string junta com separador",
+              "Junte `['a', 'b', 'c']` em um texto separado por `-` com `array_to_string`. "
+              "Uma coluna: `texto`.",
+              "array_to_string(",
+              "SELECT array_to_string(['a', 'b', 'c'], '-') AS texto"),
+    Exercicio(400, "duckdb", "flatten achata listas de listas",
+              "Achate `[[1, 2], [3, 4]]` em uma lista só com `flatten`. "
+              "Uma coluna: `plana`.",
+              "flatten(",
+              "SELECT flatten([[1, 2], [3, 4]]) AS plana"),
 ]
