@@ -2152,4 +2152,54 @@ EXERCICIOS: list[Exercicio] = [
               "Uma coluna: `mediana`.",
               "list_aggregate(",
               "SELECT list_aggregate([3, 1, 2], 'median') AS mediana"),
+    Exercicio(381, "duckdb", "list_aggregate com bit_and",
+              "Aplique o AND bit a bit na lista `[12, 10, 6]` com `list_aggregate(lista, 'bit_and')`. "
+              "Uma coluna: `e_bits`.",
+              "list_aggregate(",
+              "SELECT list_aggregate([12, 10, 6], 'bit_and') AS e_bits"),
+    Exercicio(382, "duckdb", "list_aggregate com bit_or",
+              "Aplique o OR bit a bit na lista `[1, 2, 4]` com `list_aggregate(lista, 'bit_or')`. "
+              "Uma coluna: `ou_bits`.",
+              "list_aggregate(",
+              "SELECT list_aggregate([1, 2, 4], 'bit_or') AS ou_bits"),
+    Exercicio(383, "duckdb", "list_aggregate com min",
+              "Ache o menor valor da lista `[5, 3, 9]` com `list_aggregate(lista, 'min')`. "
+              "Uma coluna: `menor`.",
+              "list_aggregate(",
+              "SELECT list_aggregate([5, 3, 9], 'min') AS menor"),
+    Exercicio(384, "duckdb", "list_aggregate com max",
+              "Ache o maior valor da lista `[5, 3, 9]` com `list_aggregate(lista, 'max')`. "
+              "Uma coluna: `maior`.",
+              "list_aggregate(",
+              "SELECT list_aggregate([5, 3, 9], 'max') AS maior"),
+    Exercicio(385, "duckdb", "list_distinct tira repetidos",
+              "Remova os repetidos da lista `[1, 2, 2, 3, 3, 3]` com `list_distinct`. "
+              "Uma coluna: `unicos`.",
+              "list_distinct(",
+              "SELECT list_distinct([1, 2, 2, 3, 3, 3]) AS unicos"),
+    Exercicio(386, "duckdb", "list_unique conta os distintos",
+              "Conte quantos valores diferentes há na lista `[1, 2, 2, 3, 3, 3]` com `list_unique`. "
+              "Uma coluna: `quantos`.",
+              "list_unique(",
+              "SELECT list_unique([1, 2, 2, 3, 3, 3]) AS quantos"),
+    Exercicio(387, "duckdb", "list_position acha o índice",
+              "Ache a posição (começa em 1) do valor 20 na lista `[10, 20, 30]` com `list_position`. "
+              "Uma coluna: `posicao`.",
+              "list_position(",
+              "SELECT list_position([10, 20, 30], 20) AS posicao"),
+    Exercicio(388, "duckdb", "list_has_all: tem todos?",
+              "Verifique se a lista `[1, 2, 3, 4]` contém todos os valores de `[2, 3]` com `list_has_all`. "
+              "Uma coluna: `tem_todos`.",
+              "list_has_all(",
+              "SELECT list_has_all([1, 2, 3, 4], [2, 3]) AS tem_todos"),
+    Exercicio(389, "duckdb", "list_has_any: tem algum?",
+              "Verifique se a lista `[1, 2, 3]` contém ao menos um dos valores de `[7, 3]` com `list_has_any`. "
+              "Uma coluna: `tem_algum`.",
+              "list_has_any(",
+              "SELECT list_has_any([1, 2, 3], [7, 3]) AS tem_algum"),
+    Exercicio(390, "duckdb", "list_zip junta duas listas",
+              "Junte as listas `[1, 2, 3]` e `['a', 'b', 'c']` par a par com `list_zip`. "
+              "Uma coluna: `pares`.",
+              "list_zip(",
+              "SELECT list_zip([1, 2, 3], ['a', 'b', 'c']) AS pares"),
 ]
