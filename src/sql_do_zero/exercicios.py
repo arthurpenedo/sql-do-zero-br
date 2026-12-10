@@ -2104,4 +2104,52 @@ EXERCICIOS: list[Exercicio] = [
               "arredondada a 4 casas com `round`. Uma coluna: `assimetria`.",
               "list_aggregate(",
               "SELECT round(list_aggregate([2, 4, 4, 4, 5, 5, 7, 9], 'skewness'), 4) AS assimetria"),
+    Exercicio(371, "duckdb", "mode: o valor mais frequente",
+              "Com os valores 2, 4, 4, 4, 5, 5, 7 e 9 (coluna `x`), ache o valor que mais aparece com `mode(x)`. "
+              "Uma coluna: `moda`.",
+              "mode(",
+              "SELECT mode(x) AS moda FROM (VALUES (2), (4), (4), (4), (5), (5), (7), (9)) t(x)"),
+    Exercicio(372, "duckdb", "median de valores soltos",
+              "Com os valores 2, 4, 4, 4, 5, 5, 7 e 9 (coluna `x`), calcule a mediana com `median(x)`. "
+              "Uma coluna: `mediana`.",
+              "median(",
+              "SELECT median(x) AS mediana FROM (VALUES (2), (4), (4), (4), (5), (5), (7), (9)) t(x)"),
+    Exercicio(373, "duckdb", "first com ORDER BY dentro",
+              "Com os valores 9, 4, 2 e 7 (coluna `x`), pegue o primeiro em ordem crescente com "
+              "`first(x ORDER BY x)`. Uma coluna: `primeiro`.",
+              "first(",
+              "SELECT first(x ORDER BY x) AS primeiro FROM (VALUES (9), (4), (2), (7)) t(x)"),
+    Exercicio(374, "duckdb", "last com ORDER BY dentro",
+              "Com os valores 9, 4, 2 e 7 (coluna `x`), pegue o último em ordem crescente com "
+              "`last(x ORDER BY x)`. Uma coluna: `ultimo`.",
+              "last(",
+              "SELECT last(x ORDER BY x) AS ultimo FROM (VALUES (9), (4), (2), (7)) t(x)"),
+    Exercicio(375, "duckdb", "fsum: soma com precisão",
+              "Com os valores 2, 4, 4, 4, 5, 5, 7 e 9 (coluna `x`), some com `fsum(x)`, a soma de ponto flutuante "
+              "que corrige o erro de arredondamento. Uma coluna: `soma`.",
+              "fsum(",
+              "SELECT fsum(x) AS soma FROM (VALUES (2), (4), (4), (4), (5), (5), (7), (9)) t(x)"),
+    Exercicio(376, "duckdb", "favg: média com precisão",
+              "Com os valores 2, 4, 4, 4, 5, 5, 7 e 9 (coluna `x`), calcule a média com `favg(x)`. "
+              "Uma coluna: `media`.",
+              "favg(",
+              "SELECT favg(x) AS media FROM (VALUES (2), (4), (4), (4), (5), (5), (7), (9)) t(x)"),
+    Exercicio(377, "duckdb", "bit_xor agregado",
+              "Com os valores 2, 4, 4, 4, 5, 5, 7 e 9 (coluna `x`), aplique o XOR bit a bit em todos com "
+              "`bit_xor(x)`. Uma coluna: `xor_tudo`.",
+              "bit_xor(",
+              "SELECT bit_xor(x) AS xor_tudo FROM (VALUES (2), (4), (4), (4), (5), (5), (7), (9)) t(x)"),
+    Exercicio(378, "duckdb", "list_sort de uma lista",
+              "Ordene a lista `[3, 1, 2]` em ordem crescente com `list_sort`. Uma coluna: `ordenada`.",
+              "list_sort(",
+              "SELECT list_sort([3, 1, 2]) AS ordenada"),
+    Exercicio(379, "duckdb", "list_reverse_sort de uma lista",
+              "Ordene a lista `[3, 1, 2]` em ordem decrescente com `list_reverse_sort`. Uma coluna: `ordenada`.",
+              "list_reverse_sort(",
+              "SELECT list_reverse_sort([3, 1, 2]) AS ordenada"),
+    Exercicio(380, "duckdb", "list_aggregate com median",
+              "Calcule a mediana da lista `[3, 1, 2]` com `list_aggregate(lista, 'median')`. "
+              "Uma coluna: `mediana`.",
+              "list_aggregate(",
+              "SELECT list_aggregate([3, 1, 2], 'median') AS mediana"),
 ]
