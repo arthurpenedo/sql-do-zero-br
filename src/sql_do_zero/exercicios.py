@@ -2252,4 +2252,54 @@ EXERCICIOS: list[Exercicio] = [
               "Uma coluna: `plana`.",
               "flatten(",
               "SELECT flatten([[1, 2], [3, 4]]) AS plana"),
+    Exercicio(401, "duckdb", "list_append coloca no fim",
+              "Acrescente o 3 ao fim da lista `[1, 2]` com `list_append`. "
+              "Uma coluna: `lista`.",
+              "list_append(",
+              "SELECT list_append([1, 2], 3) AS lista"),
+    Exercicio(402, "duckdb", "list_prepend coloca no começo",
+              "Coloque o 0 no começo da lista `[1, 2]` com `list_prepend` (o valor vem primeiro). "
+              "Uma coluna: `lista`.",
+              "list_prepend(",
+              "SELECT list_prepend(0, [1, 2]) AS lista"),
+    Exercicio(403, "duckdb", "list_concat junta duas listas",
+              "Junte `[1, 2]` e `[3, 4]` em uma lista só com `list_concat`. "
+              "Uma coluna: `junta`.",
+              "list_concat(",
+              "SELECT list_concat([1, 2], [3, 4]) AS junta"),
+    Exercicio(404, "duckdb", "list_slice pega um trecho",
+              "Pegue da posição 2 à 4 da lista `[10, 20, 30, 40, 50]` com `list_slice` (posições começam em 1). "
+              "Uma coluna: `trecho`.",
+              "list_slice(",
+              "SELECT list_slice([10, 20, 30, 40, 50], 2, 4) AS trecho"),
+    Exercicio(405, "duckdb", "list_contains acha o valor",
+              "Confira se a lista `[1, 2, 3]` contém o 2 com `list_contains`. "
+              "Uma coluna: `tem`.",
+              "list_contains(",
+              "SELECT list_contains([1, 2, 3], 2) AS tem"),
+    Exercicio(406, "duckdb", "list_contains sem o valor",
+              "Confira se a lista `[1, 2, 3]` contém o 9 com `list_contains`. "
+              "Uma coluna: `tem`.",
+              "list_contains(",
+              "SELECT list_contains([1, 2, 3], 9) AS tem"),
+    Exercicio(407, "duckdb", "list_where filtra por máscara",
+              "Filtre `[10, 20, 30]` com a máscara `[true, false, true]` usando `list_where`. "
+              "Uma coluna: `filtrada`.",
+              "list_where(",
+              "SELECT list_where([10, 20, 30], [true, false, true]) AS filtrada"),
+    Exercicio(408, "duckdb", "list_select escolhe por posição",
+              "Escolha as posições 1 e 3 de `[10, 20, 30]` com `list_select`. "
+              "Uma coluna: `escolhidos`.",
+              "list_select(",
+              "SELECT list_select([10, 20, 30], [1, 3]) AS escolhidos"),
+    Exercicio(409, "duckdb", "array_length conta os elementos",
+              "Conte os elementos de `[1, 2, 3, 4]` com `array_length`. "
+              "Uma coluna: `tamanho`.",
+              "array_length(",
+              "SELECT array_length([1, 2, 3, 4]) AS tamanho"),
+    Exercicio(410, "duckdb", "unnest vira linhas",
+              "Transforme a lista `[1, 2, 3]` em três linhas com `unnest`. "
+              "Uma coluna: `n`.",
+              "unnest(",
+              "SELECT unnest([1, 2, 3]) AS n"),
 ]
