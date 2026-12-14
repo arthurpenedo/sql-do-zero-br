@@ -47,6 +47,14 @@ def test_achar_arquivos_por_prefixo(tmp_path):
     assert sorted(achar_arquivos(tmp_path)) == [3, 7]
 
 
+def test_arquivos_sql_e_json_com_bom_do_bloco_de_notas(tmp_path):
+    (tmp_path / "1.sql").write_text(EXERCICIOS[0].gabarito, encoding="utf-8-sig")
+    assert [ok for _, ok, _ in corrigir_pasta(conectar(), tmp_path)] == [True]
+    progresso = tmp_path / "p.json"
+    progresso.write_text(json.dumps({"1": {"tentativas": 2}}), encoding="utf-8-sig")
+    assert carregar(progresso) == {"1": {"tentativas": 2}}
+
+
 def test_corrigir_pasta_mistura_certo_errado_e_inexistente(tmp_path):
     (tmp_path / "1.sql").write_text(EXERCICIOS[0].gabarito)
     (tmp_path / "2.sql").write_text("select 1")

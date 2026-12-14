@@ -30,7 +30,7 @@ def corrigir_pasta(con, pasta: Path) -> list[tuple[int, bool, str]]:
             linhas.append((numero, False, e.args[0]))
             continue
         try:
-            texto = arq.read_text(encoding="utf-8")
+            texto = arq.read_text(encoding="utf-8-sig")
         except UnicodeDecodeError:  # um arquivo salvo em Latin-1 não derruba o lote inteiro
             linhas.append((numero, False, f"{arq.name} não está em UTF-8; salve o arquivo como UTF-8."))
             continue
@@ -44,7 +44,7 @@ def registrar(arquivo: Path, numero: int, ok: bool) -> dict:
     dados = {}
     if arquivo.is_file():
         try:
-            dados = json.loads(arquivo.read_text(encoding="utf-8"))
+            dados = json.loads(arquivo.read_text(encoding="utf-8-sig"))
         except json.JSONDecodeError:
             dados = {}
     reg = dados.setdefault(str(numero), {"tentativas": 0, "acertou_em": None})
@@ -61,7 +61,7 @@ def carregar(arquivo: Path) -> dict:
     if not arquivo.is_file():
         return {}
     try:
-        dados = json.loads(arquivo.read_text(encoding="utf-8"))
+        dados = json.loads(arquivo.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError:
         return {}
     return dados if isinstance(dados, dict) else {}
