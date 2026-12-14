@@ -109,6 +109,12 @@ def test_arquivo_fora_de_utf8_vira_erro_sem_derrubar_o_lote(tmp_path, capsys):
     assert "UTF-8" in capsys.readouterr().err
 
 
+def test_corrigir_um_arquivo_com_bom_acerta(tmp_path, capsys):
+    arq = tmp_path / "01.sql"
+    arq.write_text(EXERCICIOS[0].gabarito, encoding="utf-8-sig")
+    assert main(["corrigir", "1", str(arq)]) == 0
+
+
 def test_tentativas_que_e_pasta_devolve_2(tmp_path, capsys):
     sql = tmp_path / "01.sql"
     sql.write_text("SELECT 1")

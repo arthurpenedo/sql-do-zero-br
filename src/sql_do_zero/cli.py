@@ -118,7 +118,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Arquivo não encontrado: {a.arquivo}", file=sys.stderr)
             return 2
         try:
-            consulta = a.arquivo.read_text(encoding="utf-8")
+            consulta = a.arquivo.read_text(encoding="utf-8-sig")
         except UnicodeDecodeError:
             print(f"{a.arquivo} não está em UTF-8; salve o arquivo como UTF-8.", file=sys.stderr)
             return 2
