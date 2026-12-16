@@ -84,7 +84,7 @@ Próximo a tentar: 2, 3, 4, 5, 7
 
 ## Números medidos
 
-- 490/490 gabaritos corrigem como corretos (`sql-do-zero medir`); 533 testes passando, rodando no CI (Python 3.11 e 3.13).
+- 490/490 gabaritos corrigem como corretos (`sql-do-zero medir`); 534 testes passando, rodando no CI (Python 3.11 e 3.13).
 - Dados: 214 vagas, 129 empresas, 69 remotas (32,2%).
 
 ## Limites
