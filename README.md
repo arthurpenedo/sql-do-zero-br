@@ -24,6 +24,8 @@ SQL aparece em 87 das 214 vagas do conjunto de dados (41%) e é pedido em 50% da
 
 ## Como rodar
 
+Para ver a versão instalada: `sql-do-zero --version`.
+
 ```bash
 pip install -e ".[dev]"
 sql-do-zero listar            # os 500 exercícios
