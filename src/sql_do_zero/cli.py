@@ -4,6 +4,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from . import __version__
 from .corretor import buscar, conectar, corrigir
 from .exercicios import EXERCICIOS
 from .lote import (
@@ -19,6 +20,7 @@ from .pagina import gerar_pagina
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="sql-do-zero", description=f"{len(EXERCICIOS)} exercícios de SQL com correção automática")
+    p.add_argument("--version", action="version", version=f"sql-do-zero {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("listar", help="lista os exercícios")
     ver = sub.add_parser("ver", help="mostra o enunciado")
